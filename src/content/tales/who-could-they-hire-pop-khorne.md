@@ -105,10 +105,8 @@ Trained by Coach GhettoPepi for The Cleaners, which is a bold name for a Nurgle 
 
 Coach FlinkerBaer's Kaos Kerle produced this one in 2025: 2 touchdowns, 2 casualties, 1 MVP. Somewhere along the way, a mutation took over. From the waist up, Vreamnili now looks like a giant leech. He still plays like a Chosen Blocker, though. He just holds on a little longer than the others.
 
-## Your call: which two should Umberto hire?
+## Umberto has chosen
 
-Nine mercenaries, one inducement pot and an opponent who decides how big it gets. Every coach gets two picks. Voting closes at kick-off of the final.
+The fan vote is closed, because Umberto has made his call: Connor McLeod and Pestcarrier, the same two as in the semi-final. [Read why](/tales/umberto-hires-mcleod-pestcarrier/).
 
-<div class="tippspiel" data-poll="mercs-pop-khorne"></div>
-
-<a class="play-cta" href="/tales/who-could-they-hire-back-to-the-roots/"><img src="/images/head-mercs-roots.jpg" alt="" width="240" height="240" loading="lazy"><span class="play-cta-text"><span class="play-cta-label">Missed part one?</span><span class="play-cta-title">Who Could They Hire? Back to the Roots</span><span class="play-cta-sub">Who could Xurpils bring? Cast your vote there too.</span></span><span class="btn dark play-cta-btn">Read part one</span></a>
+<a class="play-cta" href="/tales/who-could-they-hire-back-to-the-roots/"><img src="/images/head-mercs-roots.jpg" alt="" width="240" height="240" loading="lazy"><span class="play-cta-text"><span class="play-cta-label">Missed part one?</span><span class="play-cta-title">Who Could They Hire? Back to the Roots</span><span class="play-cta-sub">Who could Xurpils bring?</span></span><span class="btn dark play-cta-btn">Read part one</span></a>

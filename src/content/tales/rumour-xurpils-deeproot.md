@@ -8,6 +8,8 @@ head: "/images/head-deeproot-rumour.jpg"
 imageCaption: "Something big is moving behind the stands. Illustration: AI-generated."
 ---
 
+> **Update, 29 November:** This rumour wasn't confirmed. It isn't Deeproot. Xurpils has signed Maple Highgrove, a younger and, in his words, "a bit smaller" treeman. [Read the follow-up](/tales/xurpils-signs-maple-highgrove/).
+
 Umberto made his choice this afternoon. Xurpils hasn't announced anything. Instead, a picture landed in your correspondent's inbox. It showed Deeproot Strongbranch.
 
 Nothing is confirmed. But in the Paradice League, a coach doesn't send you a picture of a tree by accident.
@@ -49,9 +51,5 @@ What Deeproot doesn't have is inside information. Maccherone has spent a whole s
 ## Rumour or reality?
 
 We'll know on Tuesday at the latest, when Back to the Roots meet Pop Khorne at Jo&Jo am Westbahnhof. Kick-off is 18:00.
-
-Until then, the fan vote for Xurpils is still open. Deeproot isn't on that list, because he isn't a league mercenary. If you think Xurpils should go for the original anyway, tell him at the bar. If you'd rather see Umberto's old tree, or two of the other four, vote here.
-
-<div class="tippspiel" data-poll="mercs-back-to-the-roots"></div>
 
 <a class="play-cta" href="/tales/umberto-hires-mcleod-pestcarrier/"><img src="/images/head-umberto-hires-2.jpg" alt="" width="240" height="240" loading="lazy"><span class="play-cta-text"><span class="play-cta-label">Already decided</span><span class="play-cta-title">Umberto Has Chosen: Two Heads and One Horn</span><span class="play-cta-sub">Connor McLeod and Pestcarrier sign for Pop Khorne.</span></span><span class="btn dark play-cta-btn">Read it</span></a>

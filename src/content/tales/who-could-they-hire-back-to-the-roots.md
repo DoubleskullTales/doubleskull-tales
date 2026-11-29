@@ -69,10 +69,8 @@ Same team, same coach, very different gnome. Jibbrugock caused one third of all 
 
 Don't let the pointy hat fool you.
 
-## Your call: which two should Xurpils hire?
+## Xurpils has chosen
 
-Five mercenaries, one treasury. Every coach gets two picks. Voting closes at kick-off of the final, and the result goes straight to Xurpils. Whether he listens is another matter.
+The fan vote is closed, because Xurpils has made his call. He went for a treeman after all, just not the one on this list. [Read who he signed](/tales/xurpils-signs-maple-highgrove/).
 
-<div class="tippspiel" data-poll="mercs-back-to-the-roots"></div>
-
-<a class="play-cta" href="/tales/who-could-they-hire-pop-khorne/"><img src="/images/head-mercs-khorne.jpg" alt="" width="240" height="240" loading="lazy"><span class="play-cta-text"><span class="play-cta-label">Part two is out</span><span class="play-cta-title">Who Could They Hire? Pop Khorne</span><span class="play-cta-sub">Who could Umberto bring? Cast your vote there too. Yes, there's a familiar troll on that list.</span></span><span class="btn dark play-cta-btn">Read part two</span></a>
+<a class="play-cta" href="/tales/who-could-they-hire-pop-khorne/"><img src="/images/head-mercs-khorne.jpg" alt="" width="240" height="240" loading="lazy"><span class="play-cta-text"><span class="play-cta-label">Part two is out</span><span class="play-cta-title">Who Could They Hire? Pop Khorne</span><span class="play-cta-sub">Who could Umberto bring? Yes, there's a familiar troll on that list.</span></span><span class="btn dark play-cta-btn">Read part two</span></a>

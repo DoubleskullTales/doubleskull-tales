@@ -46,8 +46,6 @@ Never change a winning team is an old rule, and it's not the worst one. Between 
 
 Pop Khorne have their mercenaries. Back to the Roots haven't announced theirs yet. Five Woodland mercenaries are on Xurpils' list, including a familiar treeman who knows Umberto's tactics better than anyone.
 
-And the fan vote is still open until kick-off. Would you have picked the same two? Cast your vote and see whether the crowd agrees with the coach.
+Update: Xurpils has since made his call. A treeman, but not that one.
 
-<div class="tippspiel" data-poll="mercs-pop-khorne"></div>
-
-<a class="play-cta" href="/tales/who-could-they-hire-back-to-the-roots/"><img src="/images/head-mercs-roots.jpg" alt="" width="240" height="240" loading="lazy"><span class="play-cta-text"><span class="play-cta-label">Still open</span><span class="play-cta-title">Who Could They Hire? Back to the Roots</span><span class="play-cta-sub">Five mercenaries for Wood Elves. Who should Xurpils bring?</span></span><span class="btn dark play-cta-btn">Vote for Xurpils</span></a>
+<a class="play-cta" href="/tales/xurpils-signs-maple-highgrove/"><img src="/images/head-maple.jpg" alt="" width="240" height="240" loading="lazy"><span class="play-cta-text"><span class="play-cta-label">Xurpils has chosen</span><span class="play-cta-title">A Bit Smaller: Xurpils Signs Maple Highgrove</span><span class="play-cta-sub">Not the oldest tree in the game. A younger one, with a longer reach.</span></span><span class="btn dark play-cta-btn">Read it</span></a>
