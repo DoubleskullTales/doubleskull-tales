@@ -17,9 +17,17 @@ The office stays open until **30 December 2026**. Since three new coaches are jo
 
 ## The divisions
 
-Coaches are split evenly into divisions, and how many there are depends on how many coaches sign up. Two are always there: the **Orcidas Division** and the **Bloodweiser Division**. If there are enough coaches for a third, the **Ferenzy Division** opens its doors. A fourth means the **Dead Bull Division**. And once upon a time there was even a fifth, the **Bugmans Division**.
+Coaches are split evenly into divisions, and how many there are depends on how many coaches sign up. Every division carries the name of a famous brand of the Old World, the kind whose banners hang around every pitch.
 
-If those names remind you of something you've seen on a supermarket shelf or a racetrack, that's no coincidence. Ferenzy, for the record, is Ferrari plus Frenzy.
+**Orcidas Division.** Always there. Orcidas is the best-known sportswear label in the Old World and hands out the Orcidas Team of the Year award. If you've ever seen a greenskin in matching kit, you know who paid for it.
+
+**Bloodweiser Division.** Always there too. The beer giant sponsored the very first Blood Bowl championship back in 2461 and hasn't missed a big game since.
+
+**Ferenzy Division.** Opens when there are enough coaches for a third. Ferenzy builds coaches in Sylvania, the kind with wheels and horses, and you'll know them by the werewolf on the badge. Fast, loud and not overly fond of daylight.
+
+**Dead Bull Division.** Number four, if the numbers allow. Dead Bull is an energy drink said to be brewed from the sweat of Bull Centaurs. Nobody has asked for proof. Nobody wants it.
+
+**Bugmans Division.** We've only needed a fifth once. It took its name from Josef Bugman, the dwarf master brewer behind the legendary Bugman's XXXXXX.
 
 ## Group stage
 
@@ -58,6 +66,6 @@ Sports Wizards are not allowed as inducements. In Paradice, the magic stays in t
 Two steps, and you need both:
 
 1. **Register on Tourplay:** <a href="https://tourplay.net/en/blood-bowl/paradice-blood-bowl-league-season-6/news" target="_blank" rel="noopener noreferrer">Paradice League Season 6</a>
-2. **Check in with Lewdgrip:** join the <a href="https://discord.gg/XC48nHxkH" target="_blank" rel="noopener noreferrer">Paradice Discord server</a>, find Lewdgrip and send him a message. No Discord? Write to [hello@doubleskulltales.com](mailto:hello@doubleskulltales.com).
+2. **Check in with Lewdgrip:** join the <a href="https://discord.gg/XC48nHxkH" target="_blank" rel="noopener noreferrer">Paradice Discord server</a>, find Lewdgrip and send him a message. No Discord yet? Write to [hello@doubleskulltales.com](mailto:hello@doubleskulltales.com).
 
 The office closes on 30 December. After that comes the division draw, and with it the names: who's in, who's new and who's playing what. We'll be there with a notepad.
