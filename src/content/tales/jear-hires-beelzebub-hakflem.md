@@ -18,7 +18,7 @@ Nuffle's Lil' Helperz will bring two stars to Jo&Jo: a league mercenary everybod
 <img src="/images/card-merc-beelzebub-2026.jpg" alt="Star Mercenary card Beelzebub, Chaos Troll, Coach Lewdgrip: MA 4, ST 5, AG 5+, PA 5+, AV 10+. Claws, Guard, Mighty Blow, Always Hungry, Loner (4+), Projectile Vomit, Really Stupid, Regeneration, Throw Team-mate. 2024: 3 CAS, 2 MVP. Hire fee 185k." />
 </div>
 
-Regular readers have met him. Beelzebub was the mascot and namesake of Lewdgrip's Beelzebubis, with 3 casualties and 2 MVPs in 2024. In this season's quarter-final, both Umberto and Outcaarst wanted him, and his manager solved the problem by duplicating his client and cashing in twice. For the big final, Umberto passed on him. Jear didn't.
+Regular readers have met him. Beelzebub was the mascot and namesake of Lewdgrip's Beelzebubis, with 3 casualties and 2 MVPs in 2024. In this season's quarter-final, both Umberto and Outcaarst wanted him, and his manager solved the problem by [duplicating his client and cashing in twice](/tales/star-mercenaries/). For the big final, Umberto passed on him. Jear didn't.
 
 Your correspondent trained him, so the conflict of interest is now in its third article. We'll keep it short.
 
@@ -56,7 +56,11 @@ Meanwhile, the Tomb Guardians get a problem of their own. They've spent the seas
 
 ## The Daily Skull's view
 
-Ordog went for one answer to one question: can we catch the rat? Jear spent everything and added a second rat and a second troll. The Scorpion Kings still have the higher team value and the better defence. The Helperz now have more ways to score and, for the first time this season, something that hits back.
+Jear has just added real power to his team, and that makes the Helperz the favourites in this final. A troll who breaks armour, a second thrower of goblins, and a two-headed rat who scores. That's a lot of help for Santa.
+
+But as we said before, don't write off the kings. Ivan, four Tomb Guardians and two Blitzers make seven hard-hitting players. If they turn the rats and goblins inside out early, the Scorpion Kings have a good chance of winning this in the end.
+
+Only Nuffle knows.
 
 Kick-off is Tuesday, December 1, at 18:00 at Jo&Jo by Westbahnhof. The prediction game closes at kick-off. Have Jear's two signings changed your call?
 
