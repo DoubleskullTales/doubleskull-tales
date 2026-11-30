@@ -76,6 +76,6 @@ Ten teams, nine rounds, everyone plays everyone once. A quick look at the other 
 
 ## The call
 
-On paper the snakes have more team value, more banked skills and a blocker one SPP away from his next trick. The Reapers have the record and the speed. We'll go with a narrow Reapers win, mostly because the author isn't allowed to predict anything else. Match report to follow.
+On paper the snakes have more team value, more banked skills and a blocker one SPP away from his next trick. The Reapers have the record and the speed. We'll go with a narrow Reapers win, mostly because the author isn't allowed to predict anything else. The result is in: read the [match report](/tales/owaf-snakebite-match-report/).
 
 You can follow both teams on fumbbl: [Grim Reapers](https://fumbbl.com/t/1296923) and [SSSchHtt V'ggUYth](https://fumbbl.com/t/1318794), plus the whole [OWAF league](https://fumbbl.com/p/group?op=view&group=18365).
