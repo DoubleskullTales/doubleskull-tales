@@ -3,9 +3,9 @@ title: "A Draw With Bite Marks"
 subtitle: "Grim Reapers 1, SSSchHtt V'ggUYth 1. A touchdown down and three players short at half time, the rats came back with a bribe, a stampede and a little help from the crowd."
 date: 2026-11-30T16:00:00
 section: "The Daily Skull"
-image: "/images/snakebite-duel-bullspike-krocbloq.jpg"
+image: "/images/report-hero-crowd.jpg"
 head: "/images/head-snakebite.jpg"
-imageCaption: "Bullspike Slamfist and Krocbloq. Only one of them finished the game on the pitch. Illustration: AI-generated."
+imageCaption: "The crowd giveth. Bisk only had to bend down. Illustration: AI-generated."
 ---
 
 Round 1 of OWAF Season II is in the books, and nobody won it. The Grim Reapers went into the break a touchdown down and three players short. They came out of it with a point, a 4-3 casualty count and a Minotaur with a brand new skill. The snakes left with a point of their own and a very full injury box.
@@ -30,13 +30,19 @@ Half time: 0-1. Five snakes out (one KO, three badly hurt, one sent off), three 
 
 The Reapers received, picked up cleanly and finally got a foul in. The ref saw it. Then the bribe made sure he hadn't, and the fouler stayed on the pitch. Chiqui Phuqqa, sent off for exactly that in the first half, may have had thoughts.
 
+<figure class="photo"><img src="/images/report-bribe.jpg" alt="Illustration: a portly referee in a striped shirt peeks happily into a small coin pouch while, behind his back, a goblin in a pink jersey kicks a snakeman lying in the mud." loading="lazy"><figcaption>The ref saw everything. Then he saw the pouch. Illustration: AI-generated.</figcaption></figure>
+
 A few turns later came the moment this paper will be framing. A snake block: double skull. Re-roll: double skull. Readers will understand why this paper enjoyed that one.
 
 The Reapers built a loose cage and ground forward, and then came one turn that decided the afternoon. Rhett Brool hurt another snake. Vermin Trashpasser knocked one out. Bullspike pushed Krocbloq into the crowd, who sent him home with a niggling injury, so the snakes' best hitter ends the day one SPP short of his level-up and with a serious injury instead. Gilthy Figgis fouled one off the pitch and Bisk knocked out another. Ten snakes out of the game, five left standing. Horns against Krocbloq? Horns.
 
+<figure class="photo"><img src="/images/snakebite-duel-bullspike-krocbloq.jpg" alt="Illustration: a huge black minotaur in a torn pink jersey rams a snakeman blocker, who grabs his horn while his tail whips up behind him." loading="lazy"><figcaption>Bullspike Slamfist and Krocbloq. Only one of them finished the game on the pitch. Illustration: AI-generated.</figcaption></figure>
+
 The snakes had one more bite in them. With Bullspike frozen by a gaze, Xhabudz blitzed Fornt Quickfoot and hurt him badly enough to miss the next game. The ball went into the crowd, and the crowd threw it straight into the snakes' own end zone. Bisk said thank you and scored. 1-1.
 
-Scalxanti answered by sending Fuzzy Justice off badly hurt, and with three snakes still on their feet, a ball carrier made a run for the winner. The Reapers dragged him down, Ardo Snakebite lending a hand in the tackle. We'd like to think he bit something. Bisk then had one throw to win it and couldn't make it count. The snakes knocked Bullspike over on the final turn, and that was that.
+Scalxanti answered by sending Fuzzy Justice off badly hurt, and with three snakes still on their feet, a ball carrier made a run for the winner. Vermin Trashpasser knocked him flat, with Ardo Snakebite lending a hand. We'd like to think Ardo bit something. Bisk then had one throw to win it and couldn't make it count. The snakes knocked Bullspike over on the final turn, and that was that.
+
+<figure class="photo"><img src="/images/report-ardo-bite.jpg" alt="Illustration: a rat-man in a pink jersey crashes shoulder first into a hooded snakeman, the spiked ball flies loose, while a goblin bites the snakeman's tail, his pogo stick in the mud." loading="lazy"><figcaption>Vermin Trashpasser hits, Ardo Snakebite bites. We'd like to think it went something like this. Illustration: AI-generated.</figcaption></figure>
 
 ## The numbers
 
