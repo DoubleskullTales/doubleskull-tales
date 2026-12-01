@@ -65,7 +65,7 @@ Xurpils paid for one star and got his money's worth. Three casualties, one cage 
 
 ## The Lower League Final: Scorpion Kings vs Nuffle's Lil' Helperz
 
-<figure class="photo"><img src="/images/final-report-lower-handshake.jpg" alt="Illustration: a mummy pharaoh standing on sand shakes hands with a hunched rat priest in a red and white scarf standing on wet cobbles, scorpions on a stone, a sewer grate and a spiked ball nearby." loading="lazy"><figcaption>Sand meets sewer. Nobody counted the gold afterwards. Illustration: AI-generated.</figcaption></figure>
+<figure class="photo"><img src="/images/final-report-lower-handshake.jpg" alt="Illustration: a pale vampire coach with glasses and a black cape, standing on sand, shakes hands with a hunched rat priest in a red and white scarf standing on wet cobbles, scorpions on a stone, a sewer grate and a spiked ball nearby." loading="lazy"><figcaption>Ordog and Jear's rat priest. Sand meets sewer, and somebody is eyeing the silver buttons. Illustration: AI-generated.</figcaption></figure>
 
 Ordog had [signed Ivan Deathshroud](/tales/ordog-hires-ivan-deathshroud/). Jear had [signed Beelzebub and Hakflem Skuttlespike](/tales/jear-hires-beelzebub-hakflem/), and on the night he had a third surprise in the bag: Bomber Dribblesnot, the goblin with the bomb.
 
