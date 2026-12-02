@@ -8,7 +8,7 @@ head: "/images/head-season5-numbers.jpg"
 imageCaption: "The busiest tent in the league. Illustration: AI-generated."
 ---
 
-Part one was the road to the trophies. This is everything that happened along the way: 150 games, 34 teams, 20 different rosters, all of it straight from Tourplay.
+Part one was the road to the trophies. This is everything that happened along the way: 150 games, 34 teams, 20 different rosters, all of it straight from Tourplay. If you're not in the league and want to dig through the tables yourself, the whole season is on <a href="https://tourplay.net/en/blood-bowl/paradice-blood-bowl-league-season-v/news" target="_blank" rel="noopener noreferrer">Tourplay</a>.
 
 <a class="play-cta" href="/tales/season-5-review-road-to-the-title/"><img src="/images/head-season5-review.jpg" alt="" width="240" height="240" loading="lazy"><span class="play-cta-text"><span class="play-cta-label">Missed part one?</span><span class="play-cta-title">Out of the Dead Bull</span><span class="play-cta-sub">One division, both trophies.</span></span><span class="btn dark play-cta-btn">Read part one</span></a>
 
@@ -42,9 +42,10 @@ Sarge's NoWayJosé alone completed 20 of them, one in seven for the whole league
 
 There were **three interceptions all season**, and two of them were made by orcs. Krighor the Butcher, a Big Un Blocker of Torpedo Liesing (disclosure, again), and Itkoz the Hallowed, a Black Orc of Black Rage. The only one caught by a player who is actually paid to catch came from Loyse de Braquemont, a Bretonnian Knight Catcher of Peasant Disposal Unit.
 
-And somewhere in Season 5, somebody stalled. Once.
-
 ## The team honours
+
+The full lists, five deep in every category, are on the <a href="https://tourplay.net/en/blood-bowl/paradice-blood-bowl-league-season-v/honours" target="_blank" rel="noopener noreferrer">Tourplay honours page</a>. Here are the headlines.
+
 
 - **Most touchdowns:** Back to the Roots, 25. They also kept the most clean sheets (7) and conceded only 5 touchdowns all season.
 - **Best defence:** Neustift Nighthowlers, 4 touchdowns conceded.
@@ -58,7 +59,7 @@ And somewhere in Season 5, somebody stalled. Once.
 - **Most SPP:** Khiacas (Back to the Roots, Wardancer), 44. Nine touchdowns, one of them the winner in the final.
 - **Top scorer:** Comet II (Helperz, Gutter Runner), 14 touchdowns. The original Comet died earlier in the season. His replacement scored 14 of the team's 15 touchdowns.
 - **Runner-up scorer:** Snuok Stonemaul (Enzersdorfer Einserpanier, Gutter Runner), 13 touchdowns and 43 SPP, one more than Comet II.
-- **Most casualties:** Mondres (Jack1994's Chaos Chosen, Minotaur), 10. The only player in double figures.
+- **Most casualties:** Mondres (The Chaotic Beasts And Where To Find Them, Minotaur), 10. The only player in double figures.
 - **Most valuable player:** Chrukotch Darkblood (Warpstone Warriors, Rat Ogre), 240k.
 - **Most MVPs:** a five-way tie on 4. Octah the Holy (Scorpion Kings), Gisela Gering (Peasant Disposal Unit), Gina (NoWayJosé), Thiechuk Skychin (Enzersdorfer) and Prancer (Helperz). Gisela Gering, a Bretonnian Squire, is also the league's most valuable lineman at 120k.
 
@@ -97,4 +98,4 @@ Season 6 starts in January 2027. The registration office is open until 30 Decemb
 
 <a class="play-cta" href="/tales/season-6-registration-open/"><img src="/images/head-season6-registration.jpg" alt="" width="240" height="240" loading="lazy"><span class="play-cta-text"><span class="play-cta-label">Season 6</span><span class="play-cta-title">The Registration Office Is Open</span><span class="play-cta-sub">How Paradice works, and how to sign up.</span></span><span class="btn dark play-cta-btn">Read the tale</span></a>
 
-<p class="tape-note">All numbers from Tourplay, Season 5, group stage and playoffs.</p>
+<p class="tape-note">All numbers from Tourplay, Season 5, group stage and playoffs. Full tables: <a href="https://tourplay.net/en/blood-bowl/paradice-blood-bowl-league-season-v/news" target="_blank" rel="noopener noreferrer">season overview</a> and <a href="https://tourplay.net/en/blood-bowl/paradice-blood-bowl-league-season-v/honours" target="_blank" rel="noopener noreferrer">honours</a>.</p>
