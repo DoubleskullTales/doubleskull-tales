@@ -66,7 +66,7 @@ The Helvetica Hammer Heads had one win in the group stage. In the playoffs they 
 
 Back to the Roots finished first in Dead Bull. The Scorpion Kings finished fifth in Dead Bull. Ten teams went in, and both trophies came out. Whoever lands in Dead Bull next season, consider yourself warned.
 
-Part two follows: more casualties than touchdowns, 296 Prayers and orcs catching passes.
+<a class="play-cta" href="/tales/season-5-review-numbers/"><img src="/images/head-season5-numbers.jpg" alt="" width="240" height="240" loading="lazy"><span class="play-cta-text"><span class="play-cta-label">Part two is out</span><span class="play-cta-title">More Blood Than Points</span><span class="play-cta-sub">More casualties than touchdowns, 296 Prayers and orcs catching passes.</span></span><span class="btn dark play-cta-btn">Read part two</span></a>
 
 Season 6 starts in January 2027, and the office is open until 30 December.
 
