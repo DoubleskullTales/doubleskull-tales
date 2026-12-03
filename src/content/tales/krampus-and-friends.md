@@ -24,7 +24,7 @@ Regeneration comes in handy, because there's no apothecary on my bench.
 
 Six of them, all with Brawler and Grab. Xurpils and Lewdgrip add Mighty Blow, Umberto and Smaug add Arm Bar. Ghetto Pepi and Felino Fury arrive exactly as delivered.
 
-Yes, one of them is called Lewdgrip. Every team needs someone to blame.
+Yes, one of them is called Lewdgrip, as I am a playing coach.
 
 ## The goblins
 
