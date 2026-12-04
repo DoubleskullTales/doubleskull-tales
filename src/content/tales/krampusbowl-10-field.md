@@ -98,6 +98,12 @@ Our completely unofficial awards:
 - **Most dangerous family gathering:** Mothers In Law (Vampires).
 - **Most likely to set the pitch on fire:** The Flaming Schneggele Of Doom (Chaos Dwarfs).
 
+## The official warm-up
+
+For anyone still packing dice: the Krampusbowl has its own music video. Three minutes of Krampus, accordion and fire. Good for the train ride to Vienna.
+
+<figure class="video"><a class="yt-embed" data-yt="JDieNd29WrE" data-title="Welcome to the Krampusbowl" href="https://www.youtube.com/watch?v=JDieNd29WrE"><img src="/images/krampusbowl-video.jpg" alt="Krampusbowl logo from the music video" width="1280" height="720" loading="lazy"><span class="yt-btn" aria-hidden="true"></span><span class="yt-hint">Play video · loads from YouTube</span></a><figcaption>Welcome to the Krampusbowl. Video: Krampusbowl, shown with kind permission of Outcaarst. Music: AI-generated.</figcaption></figure>
+
 ## See you on Saturday
 
 <div class="cta-row"><a class="play-cta" href="/tales/krampus-and-friends/"><img src="/images/head-krampus-and-friends.jpg" alt="" width="240" height="240" loading="lazy"><span class="play-cta-text"><span class="play-cta-label">The Daily Skull</span><span class="play-cta-title">Naughty List: Krampus and Friends</span><span class="play-cta-sub">One troll, six Black Orcs, seven goblins. My roster.</span></span><span class="btn dark play-cta-btn">Read the tale</span></a><a class="play-cta" href="/tales/krampusbowl-weather/"><img src="/images/head-krampusbowl-weather.jpg" alt="" width="240" height="240" loading="lazy"><span class="play-cta-text"><span class="play-cta-label">Coaching Corner</span><span class="play-cta-title">Brisk, With a Chance of Broken Ribs</span><span class="play-cta-sub">The Krampusbowl weather table, team by team.</span></span><span class="btn dark play-cta-btn">Read the tale</span></a></div>

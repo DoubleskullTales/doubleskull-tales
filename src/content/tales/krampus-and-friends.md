@@ -57,6 +57,12 @@ All seven have Right Stuff, and the troll has Throw Team-mate. Nobody has told t
 
 Two rerolls, one assistant coach and two bribes. Thanks to Bribery and Corruption, those cost 50k each. That spends the 1,200k treasury down to exactly zero.
 
+## The soundtrack
+
+Krampus has his own music video, too. Not this Krampus, the other one. Though both like a good stomp in the mud.
+
+<figure class="video"><a class="yt-embed" data-yt="JDieNd29WrE" data-title="Welcome to the Krampusbowl" href="https://www.youtube.com/watch?v=JDieNd29WrE"><img src="/images/krampusbowl-video.jpg" alt="Krampusbowl logo from the music video" width="1280" height="720" loading="lazy"><span class="yt-btn" aria-hidden="true"></span><span class="yt-hint">Play video · loads from YouTube</span></a><figcaption>Welcome to the Krampusbowl. Video: Krampusbowl, shown with kind permission of Outcaarst. Music: AI-generated.</figcaption></figure>
+
 ## And now?
 
 Two third places, one missing casualty award and a troll with a basket full of goblins. If you want to know what the sky has in store, the [forecast is here](/tales/krampusbowl-weather/).

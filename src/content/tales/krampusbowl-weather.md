@@ -97,6 +97,12 @@ Our highly unscientific guide. Three snowflakes: pack a scarf. Shrug: what weath
 
 Rats and runners take the coldest seat. Their whole game is speed, light armour and long runs, and three of the four winter results go after exactly that. Elves suffer most when the ball has to fly. Bashers barely notice winter at all. Not much of a surprise: they never planned to go anywhere fast.
 
+## Even the music video checked the forecast
+
+The Krampusbowl has its own music video, and it clearly read the weather table. About a minute in, the pitch freezes and somebody slips.
+
+<figure class="video"><a class="yt-embed" data-yt="JDieNd29WrE" data-title="Welcome to the Krampusbowl" href="https://www.youtube.com/watch?v=JDieNd29WrE"><img src="/images/krampusbowl-video.jpg" alt="Krampusbowl logo from the music video" width="1280" height="720" loading="lazy"><span class="yt-btn" aria-hidden="true"></span><span class="yt-hint">Play video · loads from YouTube</span></a><figcaption>Welcome to the Krampusbowl. Video: Krampusbowl, shown with kind permission of Outcaarst. Music: AI-generated.</figcaption></figure>
+
 ## The verdict
 
 Five times out of six, none of this matters. The sixth time, the coach who read the table before kick-off has an edge. Our winter tips: Sure Feet on your runners, a plan for scoring short, and no long runs along the sideline.

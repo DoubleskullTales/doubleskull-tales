@@ -73,6 +73,12 @@ And Itzla? Last year he caused 15 casualties on the way to the title. This year 
 
 One last number: between them, the two Ogre teams bring 17 Gnoblars on AV 6+. Whoever gets drawn against them has an easier day at the office. So in the end, Most Brutal might come down to the pairings as much as to the fists.
 
+## Warm-up for the casualty count
+
+If you want to know what the Krampusbowl thinks of subtle play, the tournament's own music video has the answer. It says STAMP, CRUNCH and BLITZ in letters bigger than any Ogre.
+
+<figure class="video"><a class="yt-embed" data-yt="JDieNd29WrE" data-title="Welcome to the Krampusbowl" href="https://www.youtube.com/watch?v=JDieNd29WrE"><img src="/images/krampusbowl-video.jpg" alt="Krampusbowl logo from the music video" width="1280" height="720" loading="lazy"><span class="yt-btn" aria-hidden="true"></span><span class="yt-hint">Play video · loads from YouTube</span></a><figcaption>Welcome to the Krampusbowl. Video: Krampusbowl, shown with kind permission of Outcaarst. Music: AI-generated.</figcaption></figure>
+
 As for me: the Black Orcs are ready, Krampus is Always Hungry, and I'll take whatever the dice decide.
 
 <div class="cta-row"><a class="play-cta" href="/tales/krampusbowl-10-field/"><img src="/images/head-krampusbowl-10-field.jpg" alt="" width="240" height="240" loading="lazy"><span class="play-cta-text"><span class="play-cta-label">The Daily Skull</span><span class="play-cta-title">Checking It Twice</span><span class="play-cta-sub">49 rosters, 25 races, 11 countries.</span></span><span class="btn dark play-cta-btn">Read the tale</span></a><a class="play-cta" href="/tales/krampus-and-friends/"><img src="/images/head-krampus-and-friends.jpg" alt="" width="240" height="240" loading="lazy"><span class="play-cta-text"><span class="play-cta-label">The Daily Skull</span><span class="play-cta-title">Naughty List: Krampus and Friends</span><span class="play-cta-sub">One troll, six Black Orcs, seven goblins. My roster.</span></span><span class="btn dark play-cta-btn">Read the tale</span></a></div>

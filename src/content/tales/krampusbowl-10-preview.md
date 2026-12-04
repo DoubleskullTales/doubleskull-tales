@@ -34,4 +34,10 @@ Of course, the best Black Orc plan is still to win games. If that ends in a thir
 
 Entry is 15 €, sign-up runs through Tourplay. All details are on the <a href="https://krampusbowl.jimdofree.com/" target="_blank" rel="noopener noreferrer">Krampusbowl website</a>.
 
+## The soundtrack
+
+The Krampusbowl now has its own music video. Krampus, an accordion, a burning pitch and a lot of mud. Turn it up.
+
+<figure class="video"><a class="yt-embed" data-yt="JDieNd29WrE" data-title="Welcome to the Krampusbowl" href="https://www.youtube.com/watch?v=JDieNd29WrE"><img src="/images/krampusbowl-video.jpg" alt="Krampusbowl logo from the music video" width="1280" height="720" loading="lazy"><span class="yt-btn" aria-hidden="true"></span><span class="yt-hint">Play video · loads from YouTube</span></a><figcaption>Welcome to the Krampusbowl. Video: Krampusbowl, shown with kind permission of Outcaarst. Music: AI-generated.</figcaption></figure>
+
 > Third snow globe or first casualty crown? The Daily Skull will report back after December 5.

@@ -356,3 +356,16 @@ html, body { overflow-x: hidden; }
 .prose p a:not(.btn):not(.play-cta), .prose li a:not(.btn), .page p a:not(.btn):not(.play-cta), .page li a:not(.btn) { font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .prose a[target="_blank"]:not(.btn)::after, .page p a[target="_blank"]:not(.btn)::after { content: " \2197"; font-size: .85em; }
 @media (max-width: 520px) { .card-bubble img { width: 60px; height: 60px; } }
+
+/* ===== Click-to-load YouTube video (public/yt-embed.js) ===== */
+.video { margin: 1.6em 0; }
+.yt-embed { position: relative; display: block; aspect-ratio: 16 / 9; border: 3px solid var(--ink); background: var(--ink); overflow: hidden; color: var(--paper); text-decoration: none; }
+.yt-embed img, .prose .yt-embed img { width: 100%; height: 100%; object-fit: cover; border: none; margin: 0; transition: transform .3s, opacity .3s; }
+.yt-embed:hover img, .yt-embed:focus-visible img { transform: scale(1.03); opacity: .85; }
+.yt-btn { position: absolute; left: 18px; bottom: 54px; width: 76px; height: 76px; border-radius: 50%; background: var(--red); border: 4px solid var(--paper); box-shadow: 0 6px 20px rgba(0,0,0,.4); transition: transform .2s; }
+.yt-btn::after { content: ""; position: absolute; left: 27px; top: 18px; border-style: solid; border-width: 16px 0 16px 26px; border-color: transparent transparent transparent var(--paper); }
+.yt-embed:hover .yt-btn, .yt-embed:focus-visible .yt-btn { transform: scale(1.08); }
+.yt-hint { position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 14px; background: rgba(27,23,18,.82); font-family: 'Inter', sans-serif; font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.yt-live iframe { width: 100%; height: 100%; border: 0; display: block; }
+.video figcaption { font-family: 'Inter', sans-serif; font-size: .8rem; letter-spacing: .05em; color: var(--muted); margin-top: 8px; }
+@media (max-width: 520px) { .yt-btn { left: 12px; bottom: 44px; width: 56px; height: 56px; border-width: 3px; } .yt-btn::after { left: 20px; top: 13px; border-width: 12px 0 12px 19px; } .yt-hint { font-size: .68rem; padding: 6px 10px; } }
