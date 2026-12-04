@@ -23,6 +23,7 @@ import Base from '../../layouts/Base.astro';
     <div class="rk-controls">
       <button class="btn rk-lane" id="rk-up" type="button" aria-label="Move up one lane">▲<span class="rk-lt"> Up</span></button>
       <button class="btn dark rk-main" id="rk-main" type="button">Kick off</button>
+      <button class="btn dark rk-throw" id="rk-throw" type="button" disabled>Throw (2)</button>
       <button class="btn rk-lane" id="rk-down" type="button" aria-label="Move down one lane">▼<span class="rk-lt"> Down</span></button>
     </div>
 
@@ -32,10 +33,11 @@ import Base from '../../layouts/Base.astro';
       <li>Run into a player and the Krampus <strong>blocks</strong>. The dice roll automatically and he always takes the best one. Strength decides how many: three against Snotlings, Goblins and Gnomes, two against Skaven, Orcs and Black Orcs, one against an Ogre.</li>
       <li>Watch out for crowds. Every other opponent standing right next to the Krampus gives the defender an <strong>assist</strong> (+1 Strength). An Ogre with help gets two dice and picks the worst one for you.</li>
       <li><strong>Claw</strong> breaks armour on an 8 or more. <strong>Mighty Blow</strong> adds +1 to the armour or the injury roll.</li>
-      <li>The <strong>Blitz</strong> meter fills in three seconds while he runs. Press Blitz (or the space bar) and his next block counts as a Blitz with <strong>Juggernaut</strong>: Both Down becomes a push, and Wrestle stops working. Save it for the Ogres.</li>
+      <li>The <strong>Blitz</strong> meter fills in three seconds while he runs. Press Blitz (or the space bar) and he charges: he runs faster until his next block, and that block counts as a Blitz with <strong>Juggernaut</strong>: Both Down becomes a push, and Wrestle stops working. Save it for the Ogres.</li>
+      <li>The Krampus starts with <strong>two goblins in his basket</strong>. Press Throw (or T) and he tosses one down his lane. Whoever it lands on goes down, armour roll and all. The throw needs a 3 or more. A 2 sends the goblin into the next lane, a 1 ends in a fumble. Push a Snotling, Goblin or Gnome and he goes into the basket instead, ready for the next throw. Three fit in.</li>
       <li>Players with <strong>Dodge</strong> turn a Stumble into a push. Push a player from one of the outer lanes and he lands in the crowd, which rolls for injury.</li>
       <li>A Skull, a Both Down without a Blitz, or a Gnome's Wrestle costs one horn. Lose all three and the Krampus goes home without a touchdown.</li>
-      <li>Points: 500 for the touchdown, 20 points for every second under 35, 100 per horn left, plus 150 per casualty, 60 per KO, 25 per stunned player and 10 for anyone who just falls over.</li>
+      <li>Points: 500 for the touchdown, 20 points for every second under 55, 100 per horn left, plus 150 per casualty, 60 per KO, 40 per stunty in the basket, 25 per stunned player and 10 for anyone who just falls over.</li>
     </ul>
     <p class="rk-fine"><strong>Rules check:</strong> the Krampus on my Krampusbowl roster is a Trained Troll without Juggernaut or Claw. This one got the festive upgrade.</p>
     <p class="rk-fine"><strong>Unofficial fan game.</strong> Not affiliated with or endorsed by Games Workshop. All game graphics were made for this site.</p>
@@ -68,11 +70,12 @@ import Base from '../../layouts/Base.astro';
     #rk-canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
     .rk-msg { position: absolute; left: 50%; top: 12%; transform: translateX(-50%); width: 86%; text-align: center; font-family: 'Anton', sans-serif; text-transform: uppercase; font-size: clamp(1.2rem, 3.6vw, 2.2rem); line-height: 1.05; color: var(--ink); text-shadow: 0 0 6px #f4f1ea, 0 0 12px #f4f1ea, 0 0 18px #f4f1ea; pointer-events: none; }
     .rk-msg :global(small) { display: block; font-family: 'Crimson Text', serif; font-style: italic; text-transform: none; font-size: .6em; margin-top: 6px; }
-    .rk-controls { display: grid; grid-template-columns: 1fr 1.6fr 1fr; gap: 10px; margin-top: 12px; }
+    .rk-controls { display: grid; grid-template-columns: 1fr 1.4fr 1.4fr 1fr; gap: 10px; margin-top: 12px; }
     .rk-controls .btn { font-size: 1.05rem; padding: 14px 8px; cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
     .rk-main.ready { background: var(--red); border-color: var(--red); }
     .rk-main.armed { background: var(--red); border-color: var(--red); outline: 3px solid var(--bronze, #a8833a); outline-offset: 2px; }
-    .rk-main:disabled, .rk-lane:disabled { opacity: .45; cursor: not-allowed; }
+    .rk-throw.has { background: var(--green, #2e5a33); border-color: var(--green, #2e5a33); }
+    .rk-main:disabled, .rk-lane:disabled, .rk-throw:disabled { opacity: .45; cursor: not-allowed; }
     .rk-fine { font-family: 'Inter', sans-serif; font-size: .8rem; color: var(--muted); }
     @media (max-width: 560px) {
       .rk-hud { grid-template-columns: 1fr 1fr; }
@@ -88,10 +91,10 @@ import Base from '../../layouts/Base.astro';
     const cv = document.getElementById('rk-canvas');
     const ctx = cv.getContext('2d');
     const W = 960, H = 440, SQ = 80, KX = 210, L0 = 132, LS = 60, LANES = 5;
-    const START = 1, TD = 25;
+    const START = 1, TD = 47;
     const INK = '#1b1712', RED = '#9b1c1c', PAPER = '#efe6d2', BRONZE = '#a8833a', GREEN = '#2e5a33', BONE = '#ece2c8';
     const $ = (id) => document.getElementById(id);
-    const btn = $('rk-main'), bUp = $('rk-up'), bDown = $('rk-down'), msg = $('rk-msg');
+    const btn = $('rk-main'), bUp = $('rk-up'), bDown = $('rk-down'), bThrow = $('rk-throw'), msg = $('rk-msg');
     const laneY = (l) => L0 + l * LS;
     const d6 = () => 1 + Math.floor(Math.random() * 6);
     const KEY = 'dst-run-krampus-run';
@@ -115,11 +118,11 @@ import Base from '../../layouts/Base.astro';
     }
     function makeFoes() {
       const arr = [];
-      for (let x = 5; x < 24; x += 1.6 + Math.random() * .8) {
+      for (let x = 5; x < TD - 1; x += 1.6 + Math.random() * .8) {
         const n = Math.random() < .2 + x / 60 ? 2 : 1;
         const lanes = [0, 1, 2, 3, 4].sort(() => Math.random() - .5).slice(0, n);
         for (const l of lanes) {
-          const k = pickType(x / 24);
+          const k = pickType(x / (TD - 1));
           arr.push({ k, T: TYPES[k], x: x + Math.random() * .4, lane: l, y: laneY(l), state: 'up', t: 0, chased: 0, res: '', fly: null, ph: Math.random() * 6 });
         }
       }
@@ -156,7 +159,7 @@ import Base from '../../layouts/Base.astro';
       el.classList.toggle('full', blitz >= 1);
       $('rk-blitzsub').textContent = armed ? 'Armed' : (blitz >= 1 ? 'Ready' : 'Charging');
       if (state === 'run' || state === 'block' || state === 'down') {
-        btn.textContent = armed ? 'Blitz armed' : (blitz >= 1 ? 'Blitz!' : 'Blitz charging');
+        btn.textContent = armed ? 'Blitz armed' : (blitz >= 1 ? 'Blitz!' : 'Charging');
         btn.classList.toggle('ready', blitz >= 1 && !armed);
         btn.classList.toggle('armed', armed);
       }
@@ -168,7 +171,8 @@ import Base from '../../layouts/Base.astro';
 
     // Game state: ready, run, block, down, td, over
     let state = 'ready', d = START, t = 0, lane = 2, ky = laneY(2), lives = 3, blitz = 0, armed = false;
-    let foes = [], fx = [], flakes = [], phase = 0, blk = null, toast = null, shake = 0, downT = 0, endT = 0;
+    let basket = ['goblin', 'goblin'], shots = [], throwCd = 0, throwA = 0;
+    let foes = [], fx = [], confetti = [], flakes = [], phase = 0, blk = null, toast = null, shake = 0, downT = 0, endT = 0;
     let pts = 0, cas = 0, ko = 0, stun = 0, falls = 0;
     flakes = Array.from({ length: 40 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: .8 + Math.random() * 2, s: 16 + Math.random() * 26 }));
 
@@ -177,12 +181,18 @@ import Base from '../../layouts/Base.astro';
       say('Tap Kick off to start', 'Switch lanes with the arrows. The dice do the rest.');
       btn.textContent = 'Kick off'; btn.classList.remove('ready', 'armed');
     }
-    hornsHud(); blitzHud(); idle();
+    function throwHud() {
+      bThrow.textContent = 'Throw (' + basket.length + ')';
+      const live = state === 'run' || state === 'block' || state === 'down';
+      bThrow.disabled = !live || !basket.length;
+      bThrow.classList.toggle('has', live && basket.length > 0);
+    }
+    hornsHud(); blitzHud(); idle(); throwHud();
 
     function start() {
       state = 'run'; d = START; t = 0; lane = 2; ky = laneY(2); lives = 3; blitz = 0; armed = false;
-      foes = makeFoes(); fx = []; blk = null; toast = null; pts = 0; cas = 0; ko = 0; stun = 0; falls = 0;
-      hornsHud(); blitzHud(); runHud(); say('');
+      foes = makeFoes(); fx = []; confetti = []; basket = ['goblin', 'goblin']; shots = []; throwCd = 0; throwA = 0; blk = null; toast = null; pts = 0; cas = 0; ko = 0; stun = 0; falls = 0;
+      hornsHud(); blitzHud(); runHud(); say(''); throwHud();
     }
     function mainPress() {
       if (state === 'ready' || state === 'td' && endT > 1 || state === 'over' && endT > 1) { start(); return; }
@@ -196,6 +206,7 @@ import Base from '../../layouts/Base.astro';
 
     // Input
     btn.addEventListener('click', mainPress);
+    bThrow.addEventListener('click', () => doThrow());
     bUp.addEventListener('pointerdown', (e) => { e.preventDefault(); move(-1); });
     bDown.addEventListener('pointerdown', (e) => { e.preventDefault(); move(1); });
     [bUp, bDown].forEach((b, i) => b.addEventListener('click', (e) => { if (e.detail === 0) move(i ? 1 : -1); }));
@@ -205,13 +216,14 @@ import Base from '../../layouts/Base.astro';
       const r = cv.getBoundingClientRect(), y = (e.clientY - r.top) * H / r.height;
       if (y < ky - 50) move(-1); else if (y > ky + 6) move(1); else mainPress();
     });
-    [btn, bUp, bDown, cv].forEach((el) => el.addEventListener('contextmenu', (e) => e.preventDefault()));
+    [btn, bUp, bDown, bThrow, cv].forEach((el) => el.addEventListener('contextmenu', (e) => e.preventDefault()));
     const visible = () => { const r = cv.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight; };
     window.addEventListener('keydown', (e) => {
       if (!visible()) return;
       if (e.code === 'ArrowUp' || e.code === 'KeyW') { e.preventDefault(); if (!e.repeat) move(-1); }
       else if (e.code === 'ArrowDown' || e.code === 'KeyS') { e.preventDefault(); if (!e.repeat) move(1); }
-      else if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); if (!e.repeat) mainPress(); }
+      else if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) mainPress(); }
+      else if (e.code === 'KeyT' || e.code === 'Enter' || e.code === 'KeyD' || e.code === 'ArrowRight') { e.preventDefault(); if (e.repeat) return; if (state === 'run' || state === 'block' || state === 'down') doThrow(); else mainPress(); }
     });
 
     // Rules
@@ -275,12 +287,13 @@ import Base from '../../layouts/Base.astro';
         title = eff === 'both' ? 'Both down!' : (dice[pick] === 'pow' ? 'Pow!' : 'Stumble! No Dodge to save him');
         if (eff === 'both') krampusDown = true;
       } else if (eff === 'push') {
-        if (L === 0 || L === LANES - 1) { crowd = true; const c = crowdInjury(T); res = c.res; detail = c.txt; title = 'Pushed into the crowd!'; }
+        if (T.stunty && basket.length < 3) { title = 'Into the basket!'; detail = 'One more ' + T.name.toLowerCase() + ' for the next throw.'; }
+        else if (L === 0 || L === LANES - 1) { crowd = true; const c = crowdInjury(T); res = c.res; detail = c.txt; title = 'Pushed into the crowd!'; }
         else title = dice[pick] === 'stumble' ? 'Stumble, but he dodges. Pushed' : dice[pick] === 'both' ? 'Both down? Juggernaut says push' : 'Pushed aside';
       } else if (eff === 'wrestle') { title = 'Wrestle! Both go to ground'; detail = 'Nobody is hurt, but the Krampus is lying in the snow.'; krampusDown = true; }
       else { title = 'Skull! The Krampus goes down'; krampusDown = true; }
       if (blitzing) { armed = false; blitz = 0; }
-      blk = { o, n: nd, theirs, ast, dice, pick, eff, title, detail, res, krampusDown, crowd, blitzing, t: 0, applied: false, name: T.name };
+      blk = { o, n: nd, theirs, ast, captured: eff === 'push' && T.stunty && basket.length < 3, dice, pick, eff, title, detail, res, krampusDown, crowd, blitzing, t: 0, applied: false, name: T.name };
       state = 'block'; toast = blk; blitzHud();
     }
     function freeLane(o) {
@@ -294,7 +307,10 @@ import Base from '../../layouts/Base.astro';
         o.state = 'down'; o.t = 0; o.res = b.res; o.x = Math.max(o.x, d + .35); score(b.res); shake = b.res === 'Casualty' ? .3 : .15;
         addFx(o, RES_TXT[b.res], b.res === 'Casualty' ? RED : INK);
       } else if (b.eff === 'push') {
-        if (b.crowd) {
+        if (b.captured) {
+          o.state = 'gone'; basket.push(o.k); pts += 40; runHud(); throwHud();
+          addFx(o, 'IN THE BASKET', GREEN);
+        } else if (b.crowd) {
           o.state = 'fly'; o.t = 0; o.res = b.res;
           o.fly = { x: KX + (o.x - d) * SQ, y: o.y, dir: o.lane === 0 ? -1 : 1, rot: 0 };
           score(b.res); addFx(o, 'CROWD! ' + RES_TXT[b.res], b.res === 'Casualty' ? RED : INK);
@@ -311,13 +327,52 @@ import Base from '../../layouts/Base.astro';
         if (l != null) o.lane = l; else o.x += 1.2;
       }
     }
+    // Throw Team-mate from the basket
+    function doThrow() {
+      if (state !== 'run' || !basket.length || throwCd > 0) return;
+      const k = basket.pop(); throwCd = .45; throwA = .3;
+      const roll = d6();
+      let L = curLane(), label;
+      if (roll === 1) label = 'Fumble! (1)';
+      else if (roll < 3) { L = L === 0 ? 1 : L === LANES - 1 ? LANES - 2 : L + (Math.random() < .5 ? -1 : 1); label = 'Wild throw (' + roll + ')'; }
+      else label = 'Throw! (' + roll + ')';
+      let tgt = null;
+      if (roll > 1) for (const o of foes) if (o.state === 'up' && o.lane === L && o.x - d > 1.2 && o.x - d < 7 && (!tgt || o.x < tgt.x)) tgt = o;
+      shots.push({ k, T: TYPES[k], wx: d + .2, x0: d + .2, sy: ky - 110, lane: L, tgt, endX: tgt ? tgt.x : d + (roll === 1 ? 1.3 : 5), state: 'fly', fly: { x: 0, y: 0, rot: 0 }, res: '', t: 0, ph: 0 });
+      fxXY(KX + 30, ky - 150, label, roll === 1 ? RED : INK);
+      throwHud();
+    }
+    function updateShots(dt) {
+      for (const sh of shots) {
+        sh.wx += 7 * dt; sh.fly.rot += dt * 11;
+        if (sh.tgt && sh.tgt.state === 'up') sh.endX = sh.tgt.x;
+        const p = Math.min(1, (sh.wx - sh.x0) / Math.max(.6, sh.endX - sh.x0));
+        sh.fly.x = KX + (sh.wx - d) * SQ;
+        sh.fly.y = sh.sy + (laneY(sh.lane) - 30 - sh.sy) * p - Math.sin(p * Math.PI) * 110;
+        if (p >= 1) {
+          sh.done = true;
+          const o = sh.tgt;
+          if (o && o.state === 'up' && o.lane === sh.lane) {
+            const a = d6() + d6();
+            const res = a >= o.T.av ? injuryRes(d6() + d6(), o.T) : 'Down';
+            o.state = 'down'; o.t = 0; o.res = res; score(res); shake = .15;
+            addFx(o, 'SPLAT! ' + RES_TXT[res], res === 'Casualty' ? RED : INK);
+          } else {
+            const ok = d6() >= 3;
+            fxXY(sh.fly.x, laneY(sh.lane) - 70, ok ? 'LANDS ON HIS FEET' : 'FACEPLANT', INK);
+          }
+        }
+      }
+      shots = shots.filter((sh) => !sh.done && sh.fly.x < W + 60);
+    }
+    function fxXY(x, y, text, col) { fx.push({ x: Math.max(90, Math.min(x, W - 90)), y: Math.max(110, y), text, col, t: 0 }); }
     function addFx(o, text, col) { fx.push({ x: Math.min(KX + (o.x - d) * SQ, 440), y: Math.max(110, o.y - 90 * o.T.s), text, col, t: 0 }); }
 
     function finish(td) {
       state = td ? 'td' : 'over'; endT = 0; armed = false;
       let sub, title;
       if (td) {
-        const bonus = Math.max(0, Math.round((35 - t) * 20));
+        const bonus = Math.max(0, Math.round((55 - t) * 20));
         pts += 500 + bonus + lives * 100;
         title = 'Touchdown! ' + pts + ' points';
         sub = t.toFixed(1) + ' s · ' + cas + ' CAS · ' + ko + ' KO · ' + lives + (lives === 1 ? ' horn' : ' horns') + ' left.';
@@ -338,15 +393,15 @@ import Base from '../../layouts/Base.astro';
       }
       showBest();
       say(title, sub);
-      btn.textContent = 'Run again'; btn.classList.remove('ready', 'armed');
+      btn.textContent = 'Run again'; btn.classList.remove('ready', 'armed'); throwHud();
     }
 
     function update(dt) {
-      phase += dt * 9;
+      phase += dt * (armed && state === 'run' ? 14 : 9);
       ky += (laneY(lane) - ky) * Math.min(1, dt * 22);
       if (state === 'run' || state === 'block' || state === 'down') t += dt;
       if (state === 'run') {
-        const speed = 1.4 + .7 * (d / TD);
+        const speed = (1.4 + .7 * (d / TD)) * (armed ? 1.45 : 1);
         d += speed * dt;
         if (!armed && blitz < 1) { blitz = Math.min(1, blitz + dt / 3); blitzHud(); }
         const L = curLane();
@@ -372,8 +427,17 @@ import Base from '../../layouts/Base.astro';
       } else if (state === 'down') {
         downT += dt;
         if (downT > .9) { if (lives <= 0) finish(false); else state = 'run'; }
-      } else if (state === 'td' || state === 'over') endT += dt;
+      } else if (state === 'td' || state === 'over') {
+        endT += dt;
+        if (state === 'td' && d < TD + .6) d = Math.min(TD + .6, d + 1.8 * dt);
+        if (state === 'td' && Math.random() < dt * 30) confetti.push({ x: KX + (Math.random() - .3) * 300, y: -6, vx: (Math.random() - .5) * 60, vy: 60 + Math.random() * 90, c: [RED, BRONZE, GREEN, '#f4f1ea'][Math.floor(Math.random() * 4)], r: Math.random() * 6, t: 0 });
+      }
+      for (const c of confetti) { c.t += dt; c.x += c.vx * dt; c.y += c.vy * dt; c.r += dt * 6; }
+      confetti = confetti.filter((c) => c.y < H + 10);
       if (toast) { toast.t += dt; if (toast.t > 1.9) toast = null; }
+      if (throwCd > 0) throwCd -= dt;
+      if (throwA > 0) throwA -= dt;
+      if (state !== 'block') updateShots(dt);
       if (shake > 0) shake -= dt;
       for (const o of foes) {
         o.y += (laneY(o.lane) - o.y) * Math.min(1, dt * 7);
@@ -417,23 +481,41 @@ import Base from '../../layouts/Base.astro';
       for (let k = 0; k < 7; k++) { const an = Math.PI * 1.2 + k * .2; line(Math.cos(an) * (r - 3), Math.sin(an) * (r - 3), Math.cos(an) * (r + 3), Math.sin(an) * (r + 3), 1.3, '#8a6a44'); }
       ctx.lineCap = 'butt'; ctx.restore();
     }
+    function drawBasket() {
+      ctx.save(); ctx.translate(-16, -102); ctx.rotate(.3); ctx.scale(1.3, 1.3);
+      ell(0, -10, 17, 5, '#6a4e2a', 2.5);
+      basket.forEach((k, i) => {
+        const hx = -9 + i * 9, hy = -14 + Math.sin(phase * .5 + i * 2) * 1.5, sc = k === 'snotling' ? .8 : 1;
+        if (k === 'gnome') poly([hx - 5, hy - 3, hx, hy - 17, hx + 5, hy - 3], GREEN, 1.6);
+        ell(hx, hy, 6 * sc, 6 * sc, k === 'gnome' ? '#e3b48c' : '#7f9e3e', 1.8);
+        if (k !== 'gnome') { poly([hx - 4, hy - 1, hx - 11, hy - 6, hx - 4, hy + 2], '#7f9e3e', 1.2); poly([hx + 4, hy - 1, hx + 11, hy - 6, hx + 4, hy + 2], '#7f9e3e', 1.2); }
+        if (k === 'goblin') { ctx.fillStyle = RED; ctx.beginPath(); ctx.arc(hx, hy - 2, 6, Math.PI, 0); ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = INK; ctx.stroke(); ell(hx, hy - 9, 2.6, 2.6, '#f4f1ea', 1.2); }
+        ell(hx + 2, hy + 1, 1.4, 1.4, '#e8d36a', 0);
+      });
+      poly([-17, -10, 17, -10, 13, 14, -13, 14], '#a07a44', 2.5);
+      for (let i = 0; i < 3; i++) line(-15, -4 + i * 6, 15, -4 + i * 6, 1.2, '#6a4e2a');
+      for (let i = -2; i <= 2; i++) line(i * 6, -10, i * 5, 14, 1.2, '#6a4e2a');
+      ctx.restore();
+    }
     function drawKrampus(x, y, down) {
       const run = state === 'run';
       const s = Math.sin(phase * (run ? 1 : 0));
       const robe = '#8e2a22', robeD = '#6e1f19', fur = '#d8d1c3', leg = '#6b4a2e', hand = '#7a5236', skin = '#8a6a4e';
-      ctx.save(); ctx.translate(x, y);
+      const cel = state === 'td' && d >= TD + .55;
+      const jump = cel ? Math.abs(Math.sin(endT * 7)) : 0;
+      ctx.save(); ctx.translate(x, y - jump * 18);
       if (down) { ctx.translate(-14, -8); ctx.rotate(-Math.PI / 2 + .15); }
       ctx.scale(1.12, 1.12);
-      // back arm
+      // back arm (raised and shaking the chains when celebrating)
       ctx.save(); ctx.translate(2, -74); ctx.rotate(.45);
-      const ba = limb(-6, 0, -.6 + s * .5, 34, 11, robeD);
+      const ba = limb(-6, 0, cel ? Math.PI + .2 + Math.sin(endT * 14) * .25 : throwA > 0 ? Math.PI - .2 - (.3 - throwA) * 6 : -.6 + s * .5, 34, 11, robeD);
       ell(ba.x, ba.y, 7, 5, fur, 2);
       const bh = limb(ba.x, ba.y + 2, -.3 + s * .4, 14, 6, hand);
       for (let i = -1; i <= 1; i++) line(bh.x, bh.y, bh.x + i * 4 + 3, bh.y + 7, 2, BONE);
       ctx.restore();
       // goat legs (digitigrade), back leg first
       for (let i = 1; i >= 0; i--) {
-        const a = (i ? -s : s) * .6, col = i ? '#56391f' : leg;
+        const a = cel ? (i ? -.25 : .25) - jump * .3 : (i ? -s : s) * .6, col = i ? '#56391f' : leg;
         const knee = limb(0, -44, .55 + a, 20, 13, col);
         const ank = limb(knee.x, knee.y, -.55 + a * .6, 17, 10, col);
         const hoof = limb(ank.x, ank.y, .25 + a * .3, 9, 7, col);
@@ -441,6 +523,7 @@ import Base from '../../layouts/Base.astro';
         line(hoof.x + 1, hoof.y - 2, hoof.x + 1, hoof.y + 3, 1.5);
         for (let k = 0; k < 3; k++) line(knee.x - 7, knee.y - 6 + k * 6, knee.x - 13, knee.y - 1 + k * 6, 1.5, '#3e2a16');
       }
+      drawBasket();
       // robe, hunched forward, ragged hem
       ctx.save(); ctx.translate(0, -44); ctx.rotate(.38);
       const sw = s * 3;
@@ -472,10 +555,10 @@ import Base from '../../layouts/Base.astro';
       ctx.restore();
       // front arm, long, ball in the claw
       ctx.save(); ctx.translate(24, -80);
-      const fa = limb(0, 0, 1.25 - s * .25, 30, 12, robe);
+      const fa = limb(0, 0, cel ? Math.PI - 1.05 + Math.sin(endT * 7) * .15 : 1.25 - s * .25, 30, 12, robe);
       ell(fa.x, fa.y, 8, 6, fur, 2);
-      const fh = limb(fa.x + 2, fa.y, 1.5 - s * .2, 12, 7, hand);
-      ball(fh.x + 8, fh.y + 2, 11);
+      const fh = limb(fa.x + 2, fa.y, cel ? Math.PI - .7 : 1.5 - s * .2, 12, 7, hand);
+      ball(fh.x + (cel ? 6 : 8), fh.y + (cel ? -8 : 2), 11);
       for (let i = -1; i <= 1; i++) line(fh.x + 2, fh.y - 2 + i * 4, fh.x + 12, fh.y - 5 + i * 6, 2, BONE);
       ctx.restore();
       ctx.restore();
@@ -559,15 +642,24 @@ import Base from '../../layouts/Base.astro';
       ctx.fillStyle = '#4f6b3e'; ctx.fillRect(0, 74, W, H - 74);
       for (let l = 0; l < LANES; l++) { ctx.fillStyle = l % 2 ? 'rgba(255,255,255,.05)' : 'rgba(0,0,0,.04)'; ctx.fillRect(0, laneY(l) - 50, W, LS); }
       ctx.fillStyle = 'rgba(244,241,234,.55)';
-      for (let i = 0; i < 14; i++) { const wx = i * 3.7 + 2; const sx = KX + (wx - d) * SQ; if (sx < -100 || sx > W + 100) continue; ctx.beginPath(); ctx.ellipse(sx, 100 + (i * 83) % 290, 46, 12, 0, 0, Math.PI * 2); ctx.fill(); }
+      for (let i = 0; i < 26; i++) { const wx = i * 3.7 + 2; const sx = KX + (wx - d) * SQ; if (sx < -100 || sx > W + 100) continue; ctx.beginPath(); ctx.ellipse(sx, 100 + (i * 83) % 290, 46, 12, 0, 0, Math.PI * 2); ctx.fill(); }
       // square lines and end zones
       for (let sq = Math.floor(d - 3); sq <= Math.ceil(d + 10); sq++) {
-        if (sq < 0 || sq > 26) continue;
+        if (sq < 0 || sq > TD + 1) continue;
         const sx = KX + (sq - d) * SQ;
         line(sx, 76, sx, H, sq === START || sq === TD ? 6 : 1, sq === START || sq === TD ? '#f4f1ea' : 'rgba(244,241,234,.22)');
       }
       const ez = KX + (TD - d) * SQ;
       if (ez < W) { ctx.fillStyle = 'rgba(155,28,28,.28)'; ctx.fillRect(ez + 3, 76, SQ, H - 76); ctx.save(); ctx.translate(ez + SQ / 2 + 4, 250); ctx.rotate(-Math.PI / 2); ctx.font = '400 30px Anton, sans-serif'; ctx.fillStyle = 'rgba(244,241,234,.8)'; ctx.textAlign = 'center'; ctx.fillText('END ZONE', 0, 10); ctx.restore(); }
+      if (ez + SQ < W) {
+        // stands behind the end zone
+        const bx = ez + SQ + 3;
+        ctx.fillStyle = '#2a2420'; ctx.fillRect(bx, 62, W, H);
+        ctx.save(); ctx.beginPath(); ctx.rect(bx + 14, 62, W, H); ctx.clip();
+        for (let r = 0; r < 6; r++) crowdRow(130 + r * 62, r * 17, .9);
+        ctx.restore();
+        ctx.fillStyle = '#6b4f32'; ctx.fillRect(bx, 62, 14, H); line(bx + 14, 62, bx + 14, H, 3);
+      }
       const sz = KX + (START - d) * SQ;
       if (sz > -SQ) { ctx.fillStyle = 'rgba(27,23,18,.18)'; ctx.fillRect(sz - SQ, 76, SQ - 3, H - 76); }
       // bottom sideline marking
@@ -618,12 +710,25 @@ import Base from '../../layouts/Base.astro';
       list.sort((a, b) => a.y - b.y);
       for (const it of list) {
         if (it.k) {
-          if (armed) { ctx.fillStyle = 'rgba(155,28,28,.35)'; ctx.beginPath(); ctx.ellipse(KX + 10, ky - 2, 46, 12, 0, 0, Math.PI * 2); ctx.fill(); }
+          if (armed) {
+            ctx.fillStyle = 'rgba(155,28,28,.35)'; ctx.beginPath(); ctx.ellipse(KX + 10, ky - 2, 46, 12, 0, 0, Math.PI * 2); ctx.fill();
+            if (state === 'run') {
+              // speed lines and a red afterimage
+              ctx.globalAlpha = .25; drawKrampus(KX - 26, ky, false); ctx.globalAlpha = 1;
+              ctx.lineCap = 'round';
+              for (let i = 0; i < 7; i++) {
+                const ly = ky - 12 - ((i * 37 + Math.floor(phase * 3) * 13) % 110), len = 30 + ((i * 53) % 50), lx = KX - 60 - ((phase * 40 + i * 29) % 90);
+                line(lx, ly, lx + len, ly, i % 2 ? 3 : 2, i % 3 ? 'rgba(244,241,234,.8)' : 'rgba(155,28,28,.8)');
+              }
+              ctx.lineCap = 'butt';
+            }
+          }
           else { ctx.fillStyle = 'rgba(0,0,0,.2)'; ctx.beginPath(); ctx.ellipse(KX + 6, ky - 2, 34, 8, 0, 0, Math.PI * 2); ctx.fill(); }
           drawKrampus(KX, ky, state === 'down' || (blk && blk.applied && blk.krampusDown) || state === 'over');
         } else drawFoe(it.o);
       }
       for (const o of foes) if (o.state === 'fly') drawFoe(o);
+      for (const sh of shots) drawFoe(sh);
       // floating results
       for (const f of fx) {
         ctx.globalAlpha = Math.max(0, 1 - f.t / 1.6);
@@ -632,6 +737,7 @@ import Base from '../../layouts/Base.astro';
       }
       ctx.fillStyle = 'rgba(255,255,255,.9)';
       for (const f of flakes) { ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill(); }
+      for (const c of confetti) { ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.r); ctx.fillStyle = c.c; ctx.fillRect(-4, -2.5, 8, 5); ctx.restore(); }
       ctx.restore();
       if (toast) drawBlock();
       // distance and time
