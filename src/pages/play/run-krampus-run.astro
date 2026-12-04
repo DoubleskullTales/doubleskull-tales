@@ -32,10 +32,10 @@ import Base from '../../layouts/Base.astro';
       <li>Run into a player and the Krampus <strong>blocks</strong>. The dice roll automatically and he always takes the best one. Strength decides how many: three against Snotlings, Goblins and Gnomes, two against Skaven, Orcs and Black Orcs, one against an Ogre.</li>
       <li>Watch out for crowds. Every other opponent standing right next to the Krampus gives the defender an <strong>assist</strong> (+1 Strength). An Ogre with help gets two dice and picks the worst one for you.</li>
       <li><strong>Claw</strong> breaks armour on an 8 or more. <strong>Mighty Blow</strong> adds +1 to the armour or the injury roll.</li>
-      <li>The <strong>Blitz</strong> meter fills while he runs. Press Blitz (or the space bar) and his next block counts as a Blitz with <strong>Juggernaut</strong>: Both Down becomes a push, and Wrestle stops working. Save it for the Ogres.</li>
+      <li>The <strong>Blitz</strong> meter fills in three seconds while he runs. Press Blitz (or the space bar) and his next block counts as a Blitz with <strong>Juggernaut</strong>: Both Down becomes a push, and Wrestle stops working. Save it for the Ogres.</li>
       <li>Players with <strong>Dodge</strong> turn a Stumble into a push. Push a player from one of the outer lanes and he lands in the crowd, which rolls for injury.</li>
       <li>A Skull, a Both Down without a Blitz, or a Gnome's Wrestle costs one horn. Lose all three and the Krampus goes home without a touchdown.</li>
-      <li>Points: 500 for the touchdown, a bonus for every second under 70, 100 per horn left, plus 150 per casualty, 60 per KO, 25 per stunned player and 10 for anyone who just falls over.</li>
+      <li>Points: 500 for the touchdown, 20 points for every second under 35, 100 per horn left, plus 150 per casualty, 60 per KO, 25 per stunned player and 10 for anyone who just falls over.</li>
     </ul>
     <p class="rk-fine"><strong>Rules check:</strong> the Krampus on my Krampusbowl roster is a Trained Troll without Juggernaut or Claw. This one got the festive upgrade.</p>
     <p class="rk-fine"><strong>Unofficial fan game.</strong> Not affiliated with or endorsed by Games Workshop. All game graphics were made for this site.</p>
@@ -115,8 +115,8 @@ import Base from '../../layouts/Base.astro';
     }
     function makeFoes() {
       const arr = [];
-      for (let x = 4.5; x < 24; x += .95 + Math.random() * .5) {
-        const n = x > 13 && Math.random() < .25 ? 3 : Math.random() < .35 + x / 40 ? 2 : 1;
+      for (let x = 5; x < 24; x += 1.6 + Math.random() * .8) {
+        const n = Math.random() < .2 + x / 60 ? 2 : 1;
         const lanes = [0, 1, 2, 3, 4].sort(() => Math.random() - .5).slice(0, n);
         for (const l of lanes) {
           const k = pickType(x / 24);
@@ -168,7 +168,7 @@ import Base from '../../layouts/Base.astro';
 
     // Game state: ready, run, block, down, td, over
     let state = 'ready', d = START, t = 0, lane = 2, ky = laneY(2), lives = 3, blitz = 0, armed = false;
-    let foes = [], fx = [], flakes = [], phase = 0, blk = null, downT = 0, endT = 0;
+    let foes = [], fx = [], flakes = [], phase = 0, blk = null, toast = null, shake = 0, downT = 0, endT = 0;
     let pts = 0, cas = 0, ko = 0, stun = 0, falls = 0;
     flakes = Array.from({ length: 40 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: .8 + Math.random() * 2, s: 16 + Math.random() * 26 }));
 
@@ -181,7 +181,7 @@ import Base from '../../layouts/Base.astro';
 
     function start() {
       state = 'run'; d = START; t = 0; lane = 2; ky = laneY(2); lives = 3; blitz = 0; armed = false;
-      foes = makeFoes(); fx = []; blk = null; pts = 0; cas = 0; ko = 0; stun = 0; falls = 0;
+      foes = makeFoes(); fx = []; blk = null; toast = null; pts = 0; cas = 0; ko = 0; stun = 0; falls = 0;
       hornsHud(); blitzHud(); runHud(); say('');
     }
     function mainPress() {
@@ -281,7 +281,7 @@ import Base from '../../layouts/Base.astro';
       else { title = 'Skull! The Krampus goes down'; krampusDown = true; }
       if (blitzing) { armed = false; blitz = 0; }
       blk = { o, n: nd, theirs, ast, dice, pick, eff, title, detail, res, krampusDown, crowd, blitzing, t: 0, applied: false, name: T.name };
-      state = 'block'; blitzHud();
+      state = 'block'; toast = blk; blitzHud();
     }
     function freeLane(o) {
       const opts = [o.lane - 1, o.lane + 1].filter((l) => l >= 0 && l < LANES && !foes.some((f) => f !== o && f.state === 'up' && f.lane === l && Math.abs(f.x - o.x) < 1.2));
@@ -291,7 +291,7 @@ import Base from '../../layouts/Base.astro';
       const b = blk, o = b.o;
       b.applied = true;
       if (b.eff === 'kd' || b.eff === 'both') {
-        o.state = 'down'; o.t = 0; o.res = b.res; o.x = Math.max(o.x, d + .35); score(b.res);
+        o.state = 'down'; o.t = 0; o.res = b.res; o.x = Math.max(o.x, d + .35); score(b.res); shake = b.res === 'Casualty' ? .3 : .15;
         addFx(o, RES_TXT[b.res], b.res === 'Casualty' ? RED : INK);
       } else if (b.eff === 'push') {
         if (b.crowd) {
@@ -317,7 +317,7 @@ import Base from '../../layouts/Base.astro';
       state = td ? 'td' : 'over'; endT = 0; armed = false;
       let sub, title;
       if (td) {
-        const bonus = Math.max(0, Math.round((70 - t) * 8));
+        const bonus = Math.max(0, Math.round((35 - t) * 20));
         pts += 500 + bonus + lives * 100;
         title = 'Touchdown! ' + pts + ' points';
         sub = t.toFixed(1) + ' s · ' + cas + ' CAS · ' + ko + ' KO · ' + lives + (lives === 1 ? ' horn' : ' horns') + ' left.';
@@ -343,18 +343,18 @@ import Base from '../../layouts/Base.astro';
 
     function update(dt) {
       phase += dt * 9;
-      ky += (laneY(lane) - ky) * Math.min(1, dt * 14);
+      ky += (laneY(lane) - ky) * Math.min(1, dt * 22);
       if (state === 'run' || state === 'block' || state === 'down') t += dt;
       if (state === 'run') {
-        const speed = .72 + .28 * (d / TD);
+        const speed = 1.4 + .7 * (d / TD);
         d += speed * dt;
-        if (!armed && blitz < 1) { blitz = Math.min(1, blitz + dt / 5); blitzHud(); }
+        if (!armed && blitz < 1) { blitz = Math.min(1, blitz + dt / 3); blitzHud(); }
         const L = curLane();
         for (const o of foes) {
           if (o.state !== 'up') continue;
           const gap = o.x - d;
-          if (gap < 7) o.x -= o.T.spd * dt;
-          if (o.chased < 2 && gap < (o.chased ? 2 : 3.6) && gap > 1) {
+          if (gap < 8) o.x -= o.T.spd * 2.5 * dt;
+          if (o.chased < 2 && gap < (o.chased ? 3 : 5.5) && gap > 1.6) {
             o.chased++;
             if (o.lane !== lane && Math.abs(o.lane - lane) <= 2 && Math.random() < o.T.chase * 1.4) o.lane += Math.sign(lane - o.lane);
           }
@@ -363,18 +363,20 @@ import Base from '../../layouts/Base.astro';
         if (d >= TD) finish(true);
       } else if (state === 'block') {
         blk.t += dt;
-        if (!blk.applied && blk.t > .55) applyBlock();
-        if (blk.t > 2.1) {
+        if (!blk.applied && blk.t > .28) applyBlock();
+        if (blk.t > .5) {
           const b = blk; blk = null;
           if (b.krampusDown) { lives--; hornsHud(); state = 'down'; downT = 0; }
           else state = 'run';
         }
       } else if (state === 'down') {
         downT += dt;
-        if (downT > 1.2) { if (lives <= 0) finish(false); else state = 'run'; }
+        if (downT > .9) { if (lives <= 0) finish(false); else state = 'run'; }
       } else if (state === 'td' || state === 'over') endT += dt;
+      if (toast) { toast.t += dt; if (toast.t > 1.9) toast = null; }
+      if (shake > 0) shake -= dt;
       for (const o of foes) {
-        o.y += (laneY(o.lane) - o.y) * Math.min(1, dt * 10);
+        o.y += (laneY(o.lane) - o.y) * Math.min(1, dt * 7);
         o.ph += dt * 6;
         if (o.state === 'down') o.t += dt;
         if (o.state === 'fly') {
@@ -587,8 +589,9 @@ import Base from '../../layouts/Base.astro';
     }
     const LABEL = { skull: 'Skull', both: 'Both Down', push: 'Push', stumble: 'Stumble', pow: 'Pow' };
     function drawBlock() {
-      const b = blk, rolling = b.t < .5;
+      const b = toast, rolling = b.t < .28;
       const bw = 470, bh = 150, bx = W - bw - 16, by = 88, cx = bx + bw / 2;
+      if (b.t > 1.5) ctx.globalAlpha = Math.max(0, (1.9 - b.t) / .4);
       ctx.fillStyle = 'rgba(239,230,210,.95)'; ctx.fillRect(bx, by, bw, bh);
       ctx.lineWidth = 3; ctx.strokeStyle = b.blitzing ? RED : INK; ctx.strokeRect(bx, by, bw, bh);
       ctx.font = '700 12px Inter, sans-serif'; ctx.fillStyle = b.blitzing ? RED : INK; ctx.textAlign = 'center';
@@ -602,9 +605,12 @@ import Base from '../../layouts/Base.astro';
         ctx.font = '400 24px Anton, sans-serif'; ctx.fillStyle = b.krampusDown ? RED : INK; ctx.fillText(b.title.toUpperCase(), cx, by + 112);
         ctx.font = '500 13px Inter, sans-serif'; ctx.fillStyle = INK; ctx.fillText(b.detail || LABEL[b.dice[b.pick]] + ' picked.', cx, by + 136);
       }
+      ctx.globalAlpha = 1;
     }
 
     function draw() {
+      ctx.save();
+      if (shake > 0) ctx.translate((Math.random() - .5) * 10, (Math.random() - .5) * 8);
       drawPitch();
       // sprites sorted by depth
       const list = foes.filter((o) => o.state !== 'gone' && o.state !== 'fly').map((o) => ({ y: o.y, o }));
@@ -626,7 +632,8 @@ import Base from '../../layouts/Base.astro';
       }
       ctx.fillStyle = 'rgba(255,255,255,.9)';
       for (const f of flakes) { ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill(); }
-      if (blk) drawBlock();
+      ctx.restore();
+      if (toast) drawBlock();
       // distance and time
       if (state !== 'ready') {
         ctx.font = '400 26px Anton, sans-serif'; ctx.textAlign = 'right'; ctx.lineWidth = 4; ctx.strokeStyle = '#2a2420';
