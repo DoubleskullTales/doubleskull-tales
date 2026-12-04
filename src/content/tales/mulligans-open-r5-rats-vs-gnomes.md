@@ -52,13 +52,19 @@ The gnomes knew it. A fox scooped the ball up by the sideline, and on the way Th
 <tr><td>Var Riskflem, Rusi Assik</td><td class="l">Scorers</td><td>Maverick Hob, Ayla Thurgudmen</td></tr>
 <tr><td class="win">1</td><td class="l">Casualties</td><td>0</td></tr>
 <tr><td class="win">3</td><td class="l">Completions</td><td>0</td></tr>
-<tr><td>39</td><td class="l">Blocks</td><td>40</td></tr>
+<tr><td class="win">54</td><td class="l">Blocks</td><td>41</td></tr>
+<tr><td class="win">33</td><td class="l">Successful blocks</td><td>18</td></tr>
+<tr><td>17</td><td class="l">Skulls rolled</td><td>17</td></tr>
+<tr><td>17 of 27</td><td class="l">Dodges made</td><td>13 of 21</td></tr>
+<tr><td class="win">14 of 14</td><td class="l">Rushes made</td><td>8 of 10</td></tr>
 <tr><td>Mass Naardnaard</td><td class="l">MVP</td><td>Caroline Con</td></tr>
 </table>
-<p class="tape-note">Match data from fumbbl, casualties as credited to players. Deeproot Strongbranch does not show up in the player stats, so his catch and throw count for nobody.</p>
+<p class="tape-note">Match data from the <a href="https://fumbbl.com/FUMBBL.php?page=match&amp;id=4760493">fumbbl match report</a>. Casualties as credited to players. Deeproot Strongbranch does not show up in the player stats, so his catch and throw count for nobody.</p>
 
 - **Man of the match, rats:** Rusi Assik. The equaliser, and the reason the rats left with a point.
 - **Man of the match, gnomes:** Maverick Hob. A touchdown, and the fox who kept the ball safe when it mattered most.
+- **The block count** went the rats' way: 54 blocks to 41, and 33 of them successful against 18 for the gnomes. The skulls were shared out fairly, 17 each. The gnomes just needed 34 fewer block dice to collect theirs.
+- **The dodge column** was where the rats bled. Ten failed dodge rolls out of 27. The last one cost them the winner.
 - **The stat the rats will frame:** zero casualties conceded. After 18 in four games, nobody left the pitch injured. Krat Rit's nap doesn't count.
 
 ## Next up
