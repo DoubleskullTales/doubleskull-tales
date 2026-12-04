@@ -1,0 +1,648 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Run Krampus Run" image="/images/krampus-and-friends.jpg" description="A Krampusbowl mini game: run the Krampus to the end zone with the ball. Strength 5, Juggernaut, Claw and Mighty Blow against goblins, gnomes, skaven, orcs and ogres.">
+  <div class="page rk-page">
+    <p class="rk-back"><a href="/play/">← All mini games</a></p>
+    <p class="rk-kicker">Mini game · Krampusbowl edition</p>
+    <h1>Run Krampus Run</h1>
+    <p class="rk-intro"><em>One Krampus, one ball and a pitch full of names from the naughty list. Strength 5, Juggernaut, Claw and Mighty Blow. Get the ball into the end zone and say hello to as many players as you like on the way. You can afford three mistakes. One per horn, roughly.</em></p>
+    <figure class="rk-hero"><img src="/images/krampus-and-friends.jpg" alt="The Krampus in a ragged red robe holds a spiked ball, two goblins peek out of the basket on his back, two black orcs stand with their arms crossed." width="1376" height="768" /><figcaption>Ball in one claw, two goblins in the basket, two orcs who don't look convinced. Illustration: AI-generated.</figcaption></figure>
+
+    <div class="rk-hud">
+      <div><span class="rk-l">Horns</span><span class="rk-horns" id="rk-horns"></span><span class="rk-s" id="rk-hornsub">3 left</span></div>
+      <div><span class="rk-l">Blitz</span><span class="rk-bar"><span id="rk-blitz"></span></span><span class="rk-s" id="rk-blitzsub">Charging</span></div>
+      <div><span class="rk-l">This run</span><span class="rk-v" id="rk-run">-</span><span class="rk-s" id="rk-runsub"></span></div>
+      <div><span class="rk-l">Your best</span><span class="rk-v" id="rk-best">-</span><span class="rk-s" id="rk-bestby"></span></div>
+    </div>
+
+    <div class="rk-stage">
+      <canvas id="rk-canvas" width="960" height="440" aria-label="Run Krampus Run game"></canvas>
+      <div class="rk-msg" id="rk-msg"></div>
+    </div>
+    <div class="rk-controls">
+      <button class="btn rk-lane" id="rk-up" type="button" aria-label="Move up one lane">▲<span class="rk-lt"> Up</span></button>
+      <button class="btn dark rk-main" id="rk-main" type="button">Kick off</button>
+      <button class="btn rk-lane" id="rk-down" type="button" aria-label="Move down one lane">▼<span class="rk-lt"> Down</span></button>
+    </div>
+
+    <h2>How to play</h2>
+    <ul>
+      <li>The Krampus runs on his own. Switch lanes with the arrow buttons, the arrow keys, or by tapping above or below him on the pitch.</li>
+      <li>Run into a player and the Krampus <strong>blocks</strong>. The dice roll automatically and he always takes the best one. Strength decides how many: three against Snotlings, Goblins and Gnomes, two against Skaven, Orcs and Black Orcs, one against an Ogre.</li>
+      <li>Watch out for crowds. Every other opponent standing right next to the Krampus gives the defender an <strong>assist</strong> (+1 Strength). An Ogre with help gets two dice and picks the worst one for you.</li>
+      <li><strong>Claw</strong> breaks armour on an 8 or more. <strong>Mighty Blow</strong> adds +1 to the armour or the injury roll.</li>
+      <li>The <strong>Blitz</strong> meter fills while he runs. Press Blitz (or the space bar) and his next block counts as a Blitz with <strong>Juggernaut</strong>: Both Down becomes a push, and Wrestle stops working. Save it for the Ogres.</li>
+      <li>Players with <strong>Dodge</strong> turn a Stumble into a push. Push a player from one of the outer lanes and he lands in the crowd, which rolls for injury.</li>
+      <li>A Skull, a Both Down without a Blitz, or a Gnome's Wrestle costs one horn. Lose all three and the Krampus goes home without a touchdown.</li>
+      <li>Points: 500 for the touchdown, a bonus for every second under 70, 100 per horn left, plus 150 per casualty, 60 per KO, 25 per stunned player and 10 for anyone who just falls over.</li>
+    </ul>
+    <p class="rk-fine"><strong>Rules check:</strong> the Krampus on my Krampusbowl roster is a Trained Troll without Juggernaut or Claw. This one got the festive upgrade.</p>
+    <p class="rk-fine"><strong>Unofficial fan game.</strong> Not affiliated with or endorsed by Games Workshop. All game graphics were made for this site.</p>
+    <p class="rk-fine">Your best run is saved only in this browser. Nothing is sent anywhere.</p>
+    <p>Meet the team behind the Krampus, or try another way to lose a player before kick-off:</p>
+    <div class="cta-row"><a class="play-cta" href="/tales/krampus-and-friends/"><img src="/images/head-krampus-and-friends.jpg" alt="" width="240" height="240" loading="lazy"><span class="play-cta-text"><span class="play-cta-label">The Daily Skull</span><span class="play-cta-title">Naughty List: Krampus and Friends</span><span class="play-cta-sub">Fourteen players, one troll, no apothecary. My roster for Krampusbowl 10.</span></span><span class="btn dark play-cta-btn">Read the tale</span></a><a class="play-cta" href="/play/goblin-toss/"><img src="/images/head-goblin-toss.jpg" alt="" width="240" height="240" loading="lazy"><span class="play-cta-text"><span class="play-cta-label">Mini game</span><span class="play-cta-title">Goblin Toss</span><span class="play-cta-sub">Pick a big guy, throw a goblin and let the Krampusbowl weather decide the rest.</span></span><span class="btn dark play-cta-btn">Play now</span></a><a class="play-cta" href="/play/sideline-slide/"><img src="/images/head-sideline-slide.jpg" alt="" width="240" height="240" loading="lazy"><span class="play-cta-text"><span class="play-cta-label">Mini game</span><span class="play-cta-title">Sideline Slide</span><span class="play-cta-sub">Sprint onto the Frozen Pitch and slide as close to the sideline as you dare.</span></span><span class="btn dark play-cta-btn">Play now</span></a></div>
+  </div>
+
+  <style>
+    .rk-back { font-family: 'Inter', sans-serif; font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 .6em; }
+    .rk-back a { text-decoration: none; }
+    .rk-kicker { font-family: 'Inter', sans-serif; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; font-size: .8rem; color: var(--red); }
+    .rk-intro { font-size: 1.2rem; }
+    .rk-hero { margin: 1.2em 0 0; }
+    .rk-hero img { display: block; width: 100%; height: auto; aspect-ratio: 12 / 5; object-fit: cover; object-position: 50% 35%; border: 3px solid var(--ink); }
+    .rk-hero figcaption { font-family: 'Inter', sans-serif; font-size: .78rem; color: var(--muted); margin-top: 6px; }
+    .rk-hud { display: grid; grid-template-columns: repeat(4, 1fr); border: 3px solid var(--ink); margin: 1.4em 0 0; font-family: 'Inter', sans-serif; }
+    .rk-hud > div { padding: 10px 12px; border-right: 2px solid var(--ink); display: flex; flex-direction: column; gap: 2px; }
+    .rk-hud > div:last-child { border-right: none; }
+    .rk-l { font-size: .68rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); }
+    .rk-v { font-family: 'Anton', sans-serif; font-size: 1.35rem; text-transform: uppercase; line-height: 1.1; }
+    .rk-s { font-size: .75rem; color: var(--muted); }
+    .rk-horns { display: flex; gap: 6px; height: 26px; align-items: center; }
+    .rk-horns :global(svg) { width: 24px; height: 24px; }
+    .rk-horns :global(svg.lost) { opacity: .2; }
+    .rk-bar { display: block; height: 14px; margin: 6px 0 3px; border: 2px solid var(--ink); background: var(--paper, #efe6d2); }
+    .rk-bar span { display: block; height: 100%; width: 0; background: var(--bronze, #a8833a); }
+    .rk-bar span.full { background: var(--red); }
+    .rk-stage { position: relative; border: 3px solid var(--ink); border-top: none; background: #3f5a34; }
+    #rk-canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+    .rk-msg { position: absolute; left: 50%; top: 12%; transform: translateX(-50%); width: 86%; text-align: center; font-family: 'Anton', sans-serif; text-transform: uppercase; font-size: clamp(1.2rem, 3.6vw, 2.2rem); line-height: 1.05; color: var(--ink); text-shadow: 0 0 6px #f4f1ea, 0 0 12px #f4f1ea, 0 0 18px #f4f1ea; pointer-events: none; }
+    .rk-msg :global(small) { display: block; font-family: 'Crimson Text', serif; font-style: italic; text-transform: none; font-size: .6em; margin-top: 6px; }
+    .rk-controls { display: grid; grid-template-columns: 1fr 1.6fr 1fr; gap: 10px; margin-top: 12px; }
+    .rk-controls .btn { font-size: 1.05rem; padding: 14px 8px; cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+    .rk-main.ready { background: var(--red); border-color: var(--red); }
+    .rk-main.armed { background: var(--red); border-color: var(--red); outline: 3px solid var(--bronze, #a8833a); outline-offset: 2px; }
+    .rk-main:disabled, .rk-lane:disabled { opacity: .45; cursor: not-allowed; }
+    .rk-fine { font-family: 'Inter', sans-serif; font-size: .8rem; color: var(--muted); }
+    @media (max-width: 560px) {
+      .rk-hud { grid-template-columns: 1fr 1fr; }
+      .rk-hud > div:nth-child(2) { border-right: none; }
+      .rk-hud > div:nth-child(-n+2) { border-bottom: 2px solid var(--ink); }
+      .rk-controls .btn { font-size: .9rem; padding: 12px 4px; }
+      .rk-lt { display: none; }
+    }
+  </style>
+
+  <script is:inline>
+  (function () {
+    const cv = document.getElementById('rk-canvas');
+    const ctx = cv.getContext('2d');
+    const W = 960, H = 440, SQ = 80, KX = 210, L0 = 132, LS = 60, LANES = 5;
+    const START = 1, TD = 25;
+    const INK = '#1b1712', RED = '#9b1c1c', PAPER = '#efe6d2', BRONZE = '#a8833a', GREEN = '#2e5a33', BONE = '#ece2c8';
+    const $ = (id) => document.getElementById(id);
+    const btn = $('rk-main'), bUp = $('rk-up'), bDown = $('rk-down'), msg = $('rk-msg');
+    const laneY = (l) => L0 + l * LS;
+    const d6 = () => 1 + Math.floor(Math.random() * 6);
+    const KEY = 'dst-run-krampus-run';
+
+    // Opponents. Stats as on the pitch, only the skills that matter here.
+    const TYPES = {
+      snotling: { name: 'Snotling', st: 1, av: 6, stunty: true, dodge: true, spd: .25, chase: .5, s: .5 },
+      goblin: { name: 'Goblin', st: 2, av: 8, stunty: true, dodge: true, spd: .22, chase: .45, s: .66 },
+      gnome: { name: 'Gnome', st: 2, av: 7, stunty: true, wrestle: true, spd: .15, chase: .35, s: .62 },
+      skaven: { name: 'Skaven Lineman', st: 3, av: 8, spd: .3, chase: .55, s: .82 },
+      orc: { name: 'Orc Lineman', st: 3, av: 10, spd: .12, chase: .3, s: .9 },
+      blackorc: { name: 'Black Orc', st: 4, av: 10, spd: .06, chase: .18, s: 1 },
+      ogre: { name: 'Ogre', st: 5, av: 10, spd: .05, chase: .1, s: 1.3 },
+    };
+    function pickType(p) {
+      const w = [['snotling', 1.1 - p * .9], ['goblin', 1.3 - p * .8], ['gnome', 1 - p * .5], ['skaven', 1], ['orc', .4 + p], ['blackorc', .1 + p * 1.1], ['ogre', .05 + p * p * 1.1]];
+      let sum = 0; for (const x of w) sum += Math.max(0, x[1]);
+      let r = Math.random() * sum;
+      for (const x of w) { r -= Math.max(0, x[1]); if (r <= 0) return x[0]; }
+      return 'skaven';
+    }
+    function makeFoes() {
+      const arr = [];
+      for (let x = 4.5; x < 24; x += .95 + Math.random() * .5) {
+        const n = x > 13 && Math.random() < .25 ? 3 : Math.random() < .35 + x / 40 ? 2 : 1;
+        const lanes = [0, 1, 2, 3, 4].sort(() => Math.random() - .5).slice(0, n);
+        for (const l of lanes) {
+          const k = pickType(x / 24);
+          arr.push({ k, T: TYPES[k], x: x + Math.random() * .4, lane: l, y: laneY(l), state: 'up', t: 0, chased: 0, res: '', fly: null, ph: Math.random() * 6 });
+        }
+      }
+      return arr;
+    }
+
+    function fit() {
+      const r = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = W * r; cv.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0);
+    }
+    fit(); window.addEventListener('resize', fit);
+
+    // Best score (local only)
+    let best = null, bestBy = '', bestCas = 0;
+    try {
+      const b = parseFloat(localStorage.getItem(KEY + '-best')); if (!isNaN(b)) best = b;
+      bestBy = localStorage.getItem(KEY + '-best-by') || '';
+      bestCas = parseInt(localStorage.getItem(KEY + '-cas'), 10) || 0;
+    } catch (e) {}
+    function showBest() {
+      $('rk-best').textContent = best != null ? best + ' pts' : '-';
+      $('rk-bestby').textContent = (bestBy ? bestBy + ' · ' : '') + 'Most CAS: ' + bestCas;
+    }
+    showBest();
+
+    const HORN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20 C2 12 6 4 14 3 C20 2.5 22 8 18 10 C15 11.5 12 9 14 7 C10 8 8.5 13 9.5 20 Z" fill="#ece2c8" stroke="#1b1712" stroke-width="1.6"/><path d="M7 15 L10 14 M6.5 11.5 L9.5 11 M8 8 L11 8.5" stroke="#7a5a3a" stroke-width="1.2"/></svg>';
+    function hornsHud() {
+      $('rk-horns').innerHTML = [0, 1, 2].map((i) => HORN.replace('<svg', '<svg class="' + (i < lives ? '' : 'lost') + '"')).join('');
+      $('rk-hornsub').textContent = lives === 1 ? '1 left' : lives + ' left';
+    }
+    function blitzHud() {
+      const el = $('rk-blitz');
+      el.style.width = Math.round(blitz * 100) + '%';
+      el.classList.toggle('full', blitz >= 1);
+      $('rk-blitzsub').textContent = armed ? 'Armed' : (blitz >= 1 ? 'Ready' : 'Charging');
+      if (state === 'run' || state === 'block' || state === 'down') {
+        btn.textContent = armed ? 'Blitz armed' : (blitz >= 1 ? 'Blitz!' : 'Blitz charging');
+        btn.classList.toggle('ready', blitz >= 1 && !armed);
+        btn.classList.toggle('armed', armed);
+      }
+    }
+    function runHud() {
+      $('rk-run').textContent = pts + ' pts';
+      $('rk-runsub').textContent = cas + ' CAS · ' + ko + ' KO · ' + stun + ' stunned';
+    }
+
+    // Game state: ready, run, block, down, td, over
+    let state = 'ready', d = START, t = 0, lane = 2, ky = laneY(2), lives = 3, blitz = 0, armed = false;
+    let foes = [], fx = [], flakes = [], phase = 0, blk = null, downT = 0, endT = 0;
+    let pts = 0, cas = 0, ko = 0, stun = 0, falls = 0;
+    flakes = Array.from({ length: 40 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: .8 + Math.random() * 2, s: 16 + Math.random() * 26 }));
+
+    function say(main, sub) { msg.innerHTML = main ? main + (sub ? '<small>' + sub + '</small>' : '') : ''; }
+    function idle() {
+      say('Tap Kick off to start', 'Switch lanes with the arrows. The dice do the rest.');
+      btn.textContent = 'Kick off'; btn.classList.remove('ready', 'armed');
+    }
+    hornsHud(); blitzHud(); idle();
+
+    function start() {
+      state = 'run'; d = START; t = 0; lane = 2; ky = laneY(2); lives = 3; blitz = 0; armed = false;
+      foes = makeFoes(); fx = []; blk = null; pts = 0; cas = 0; ko = 0; stun = 0; falls = 0;
+      hornsHud(); blitzHud(); runHud(); say('');
+    }
+    function mainPress() {
+      if (state === 'ready' || state === 'td' && endT > 1 || state === 'over' && endT > 1) { start(); return; }
+      if ((state === 'run' || state === 'block' || state === 'down') && blitz >= 1 && !armed) { armed = true; blitzHud(); }
+    }
+    function move(dir) {
+      if (state !== 'run' && state !== 'down') return;
+      lane = Math.max(0, Math.min(LANES - 1, lane + dir));
+    }
+    const curLane = () => Math.max(0, Math.min(LANES - 1, Math.round((ky - L0) / LS)));
+
+    // Input
+    btn.addEventListener('click', mainPress);
+    bUp.addEventListener('pointerdown', (e) => { e.preventDefault(); move(-1); });
+    bDown.addEventListener('pointerdown', (e) => { e.preventDefault(); move(1); });
+    [bUp, bDown].forEach((b, i) => b.addEventListener('click', (e) => { if (e.detail === 0) move(i ? 1 : -1); }));
+    cv.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      if (state === 'ready' || state === 'td' || state === 'over') { mainPress(); return; }
+      const r = cv.getBoundingClientRect(), y = (e.clientY - r.top) * H / r.height;
+      if (y < ky - 50) move(-1); else if (y > ky + 6) move(1); else mainPress();
+    });
+    [btn, bUp, bDown, cv].forEach((el) => el.addEventListener('contextmenu', (e) => e.preventDefault()));
+    const visible = () => { const r = cv.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight; };
+    window.addEventListener('keydown', (e) => {
+      if (!visible()) return;
+      if (e.code === 'ArrowUp' || e.code === 'KeyW') { e.preventDefault(); if (!e.repeat) move(-1); }
+      else if (e.code === 'ArrowDown' || e.code === 'KeyS') { e.preventDefault(); if (!e.repeat) move(1); }
+      else if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); if (!e.repeat) mainPress(); }
+    });
+
+    // Rules
+    const FACE = ['skull', 'both', 'push', 'push', 'stumble', 'pow'];
+    function effect(face, T, blitzing) {
+      if (face === 'skull') return 'down';
+      if (face === 'both') return blitzing ? 'push' : (T.wrestle ? 'wrestle' : 'both');
+      if (face === 'stumble') return T.dodge ? 'push' : 'kd';
+      if (face === 'pow') return 'kd';
+      return 'push';
+    }
+    const RANK = { kd: 4, push: 3, both: 1, wrestle: 1, down: 0 };
+    function injuryRes(roll, T) {
+      if (T.stunty) return roll <= 6 ? 'Stunned' : roll <= 8 ? 'KO' : 'Casualty';
+      return roll <= 7 ? 'Stunned' : roll <= 9 ? 'KO' : 'Casualty';
+    }
+    function armour(T) {
+      const a = d6() + d6();
+      let broken = false, mb = 0, txt;
+      if (a >= T.av) { broken = true; txt = 'Armour ' + a + ' vs ' + T.av + '+: broken'; }
+      else if (a >= 8) { broken = true; txt = 'Armour ' + a + ': Claw breaks it'; }
+      else if (a + 1 >= T.av) { broken = true; mb = 1; txt = 'Armour ' + a + ' +1 Mighty Blow: broken'; }
+      else txt = 'Armour ' + a + ' vs ' + T.av + '+: holds';
+      if (!broken) return { res: 'Down', txt };
+      const i0 = d6() + d6(), i = i0 + (mb ? 0 : 1);
+      const res = injuryRes(i, T);
+      txt += '. Injury ' + i0 + (mb ? '' : ' +1 MB') + ': ' + res;
+      return { res, txt };
+    }
+    function crowdInjury(T) {
+      const i = d6() + d6(), res = injuryRes(i, T);
+      return { res, txt: 'Crowd injury roll ' + i + ': ' + res };
+    }
+    function score(res) {
+      if (res === 'Casualty') { cas++; pts += 150; }
+      else if (res === 'KO') { ko++; pts += 60; }
+      else if (res === 'Stunned') { stun++; pts += 25; }
+      else { falls++; pts += 10; }
+      runHud();
+    }
+    const RES_TXT = { Casualty: 'CAS!', KO: 'KO', Stunned: 'STUNNED', Down: 'DOWN' };
+
+    function startBlock(o) {
+      const T = o.T, blitzing = armed, L0l = curLane();
+      // Assists: other standing opponents right next to the Krampus help the defender
+      const ast = Math.min(2, foes.filter((f) => f !== o && f.state === 'up' && Math.abs(f.lane - L0l) === 1 && Math.abs(f.x - d) < .9).length);
+      const dst = T.st + ast;
+      const n = 5 > 2 * dst ? 3 : 5 > dst ? 2 : 5 === dst ? 1 : -2;
+      const nd = Math.abs(n), theirs = n < 0;
+      const dice = Array.from({ length: nd }, () => FACE[d6() - 1]);
+      let pick = 0;
+      dice.forEach((f, i) => {
+        const a = RANK[effect(f, T, blitzing)], b0 = RANK[effect(dice[pick], T, blitzing)];
+        if (theirs ? a < b0 : a > b0) pick = i;
+      });
+      const eff = effect(dice[pick], T, blitzing);
+      const L = curLane();
+      let title, detail = '', res = null, krampusDown = false, crowd = false;
+      if (eff === 'kd' || eff === 'both') {
+        const a = armour(T); res = a.res; detail = a.txt;
+        title = eff === 'both' ? 'Both down!' : (dice[pick] === 'pow' ? 'Pow!' : 'Stumble! No Dodge to save him');
+        if (eff === 'both') krampusDown = true;
+      } else if (eff === 'push') {
+        if (L === 0 || L === LANES - 1) { crowd = true; const c = crowdInjury(T); res = c.res; detail = c.txt; title = 'Pushed into the crowd!'; }
+        else title = dice[pick] === 'stumble' ? 'Stumble, but he dodges. Pushed' : dice[pick] === 'both' ? 'Both down? Juggernaut says push' : 'Pushed aside';
+      } else if (eff === 'wrestle') { title = 'Wrestle! Both go to ground'; detail = 'Nobody is hurt, but the Krampus is lying in the snow.'; krampusDown = true; }
+      else { title = 'Skull! The Krampus goes down'; krampusDown = true; }
+      if (blitzing) { armed = false; blitz = 0; }
+      blk = { o, n: nd, theirs, ast, dice, pick, eff, title, detail, res, krampusDown, crowd, blitzing, t: 0, applied: false, name: T.name };
+      state = 'block'; blitzHud();
+    }
+    function freeLane(o) {
+      const opts = [o.lane - 1, o.lane + 1].filter((l) => l >= 0 && l < LANES && !foes.some((f) => f !== o && f.state === 'up' && f.lane === l && Math.abs(f.x - o.x) < 1.2));
+      return opts.length ? opts[Math.floor(Math.random() * opts.length)] : null;
+    }
+    function applyBlock() {
+      const b = blk, o = b.o;
+      b.applied = true;
+      if (b.eff === 'kd' || b.eff === 'both') {
+        o.state = 'down'; o.t = 0; o.res = b.res; o.x = Math.max(o.x, d + .35); score(b.res);
+        addFx(o, RES_TXT[b.res], b.res === 'Casualty' ? RED : INK);
+      } else if (b.eff === 'push') {
+        if (b.crowd) {
+          o.state = 'fly'; o.t = 0; o.res = b.res;
+          o.fly = { x: KX + (o.x - d) * SQ, y: o.y, dir: o.lane === 0 ? -1 : 1, rot: 0 };
+          score(b.res); addFx(o, 'CROWD! ' + RES_TXT[b.res], b.res === 'Casualty' ? RED : INK);
+        } else {
+          const l = freeLane(o);
+          if (l != null) { o.lane = l; o.x += .6; } else o.x += 1;
+          addFx(o, 'PUSHED', INK);
+        }
+      } else if (b.eff === 'wrestle') {
+        o.state = 'down'; o.t = 0; o.res = 'Wrestle'; o.x = Math.max(o.x, d + .35);
+      }
+      if (b.krampusDown && o.state === 'up') {
+        const l = freeLane(o);
+        if (l != null) o.lane = l; else o.x += 1.2;
+      }
+    }
+    function addFx(o, text, col) { fx.push({ x: Math.min(KX + (o.x - d) * SQ, 440), y: Math.max(110, o.y - 90 * o.T.s), text, col, t: 0 }); }
+
+    function finish(td) {
+      state = td ? 'td' : 'over'; endT = 0; armed = false;
+      let sub, title;
+      if (td) {
+        const bonus = Math.max(0, Math.round((70 - t) * 8));
+        pts += 500 + bonus + lives * 100;
+        title = 'Touchdown! ' + pts + ' points';
+        sub = t.toFixed(1) + ' s · ' + cas + ' CAS · ' + ko + ' KO · ' + lives + (lives === 1 ? ' horn' : ' horns') + ' left.';
+      } else {
+        title = 'Out of horns. ' + pts + ' points';
+        sub = 'No touchdown, but ' + cas + (cas === 1 ? ' casualty' : ' casualties') + ' on the naughty list.';
+      }
+      runHud();
+      if (best == null || pts > best) {
+        best = pts; bestBy = cas + ' CAS';
+        try { localStorage.setItem(KEY + '-best', String(best)); localStorage.setItem(KEY + '-best-by', bestBy); } catch (e) {}
+        sub += ' New personal best!';
+      }
+      if (cas > bestCas) {
+        bestCas = cas;
+        try { localStorage.setItem(KEY + '-cas', String(bestCas)); } catch (e) {}
+        sub += ' And a new Most Casualties record. One trophy per coach does not apply here.';
+      }
+      showBest();
+      say(title, sub);
+      btn.textContent = 'Run again'; btn.classList.remove('ready', 'armed');
+    }
+
+    function update(dt) {
+      phase += dt * 9;
+      ky += (laneY(lane) - ky) * Math.min(1, dt * 14);
+      if (state === 'run' || state === 'block' || state === 'down') t += dt;
+      if (state === 'run') {
+        const speed = .72 + .28 * (d / TD);
+        d += speed * dt;
+        if (!armed && blitz < 1) { blitz = Math.min(1, blitz + dt / 5); blitzHud(); }
+        const L = curLane();
+        for (const o of foes) {
+          if (o.state !== 'up') continue;
+          const gap = o.x - d;
+          if (gap < 7) o.x -= o.T.spd * dt;
+          if (o.chased < 2 && gap < (o.chased ? 2 : 3.6) && gap > 1) {
+            o.chased++;
+            if (o.lane !== lane && Math.abs(o.lane - lane) <= 2 && Math.random() < o.T.chase * 1.4) o.lane += Math.sign(lane - o.lane);
+          }
+          if (o.lane === L && Math.abs(o.y - laneY(L)) < 20 && gap < .5 && gap > -.25) { startBlock(o); break; }
+        }
+        if (d >= TD) finish(true);
+      } else if (state === 'block') {
+        blk.t += dt;
+        if (!blk.applied && blk.t > .55) applyBlock();
+        if (blk.t > 2.1) {
+          const b = blk; blk = null;
+          if (b.krampusDown) { lives--; hornsHud(); state = 'down'; downT = 0; }
+          else state = 'run';
+        }
+      } else if (state === 'down') {
+        downT += dt;
+        if (downT > 1.2) { if (lives <= 0) finish(false); else state = 'run'; }
+      } else if (state === 'td' || state === 'over') endT += dt;
+      for (const o of foes) {
+        o.y += (laneY(o.lane) - o.y) * Math.min(1, dt * 10);
+        o.ph += dt * 6;
+        if (o.state === 'down') o.t += dt;
+        if (o.state === 'fly') {
+          const f = o.fly; o.t += dt;
+          f.x += 50 * dt; f.y += f.dir * 300 * dt; f.rot += dt * 8;
+          if (o.t > 1.1) o.state = 'gone';
+        }
+      }
+      for (const f of fx) { f.t += dt; f.y -= 26 * dt; }
+      fx = fx.filter((f) => f.t < 1.6);
+      for (const f of flakes) { f.y += f.s * dt; f.x += Math.sin(f.y / 30) * 6 * dt - (state === 'run' ? 30 * dt : 0); if (f.y > H) { f.y = -4; f.x = Math.random() * W; } if (f.x < 0) f.x += W; }
+    }
+
+    // Drawing helpers
+    function line(x1, y1, x2, y2, w, c) { ctx.strokeStyle = c || INK; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); }
+    function ell(x, y, rx, ry, fill, w, rot) { ctx.beginPath(); ctx.ellipse(x, y, rx, ry, rot || 0, 0, Math.PI * 2); ctx.fillStyle = fill; ctx.fill(); ctx.lineWidth = w == null ? 3 : w; ctx.strokeStyle = INK; if (ctx.lineWidth > 0) ctx.stroke(); }
+    function poly(pts, fill, w) { ctx.beginPath(); ctx.moveTo(pts[0], pts[1]); for (let i = 2; i < pts.length; i += 2) ctx.lineTo(pts[i], pts[i + 1]); ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); ctx.lineWidth = w || 2.5; ctx.strokeStyle = INK; ctx.stroke(); }
+    function limb(x1, y1, ang, len, w, col) {
+      const x2 = x1 + Math.sin(ang) * len, y2 = y1 + Math.cos(ang) * len;
+      ctx.lineCap = 'round'; line(x1, y1, x2, y2, w + 5, INK); line(x1, y1, x2, y2, w, col); ctx.lineCap = 'butt';
+      return { x: x2, y: y2 };
+    }
+    function ball(x, y, r) {
+      ctx.save(); ctx.translate(x, y); ctx.rotate(-.5);
+      for (let i = -2; i <= 2; i++) { line(i * 4, -r * .55, i * 5, -r * .55 - 5, 1.6); line(i * 4, r * .55, i * 5, r * .55 + 5, 1.6); }
+      ell(0, 0, r, r * .62, '#8a4a26', 2.5);
+      line(-r * .45, 0, r * .45, 0, 1.6, BONE);
+      for (let i = -2; i <= 2; i++) line(i * 3.4, -3, i * 3.4, 3, 1.2, BONE);
+      ctx.restore();
+    }
+
+    // The Krampus, facing right. Feet at (0, 0).
+    function horn(cx, cy, r, flip) {
+      ctx.save(); ctx.translate(cx, cy); if (flip) ctx.scale(-1, 1);
+      ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.arc(0, 0, r, Math.PI * 1.1, Math.PI * 2.55); ctx.lineWidth = 10; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = 6; ctx.strokeStyle = BONE; ctx.stroke();
+      ctx.beginPath(); ctx.arc(-r * .15, r * .2, r * .45, Math.PI * 2.55, Math.PI * 3.6); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = 3; ctx.strokeStyle = BONE; ctx.stroke();
+      for (let k = 0; k < 7; k++) { const an = Math.PI * 1.2 + k * .2; line(Math.cos(an) * (r - 3), Math.sin(an) * (r - 3), Math.cos(an) * (r + 3), Math.sin(an) * (r + 3), 1.3, '#8a6a44'); }
+      ctx.lineCap = 'butt'; ctx.restore();
+    }
+    function drawKrampus(x, y, down) {
+      const run = state === 'run';
+      const s = Math.sin(phase * (run ? 1 : 0));
+      const robe = '#8e2a22', robeD = '#6e1f19', fur = '#d8d1c3', leg = '#6b4a2e', hand = '#7a5236', skin = '#8a6a4e';
+      ctx.save(); ctx.translate(x, y);
+      if (down) { ctx.translate(-14, -8); ctx.rotate(-Math.PI / 2 + .15); }
+      ctx.scale(1.12, 1.12);
+      // back arm
+      ctx.save(); ctx.translate(2, -74); ctx.rotate(.45);
+      const ba = limb(-6, 0, -.6 + s * .5, 34, 11, robeD);
+      ell(ba.x, ba.y, 7, 5, fur, 2);
+      const bh = limb(ba.x, ba.y + 2, -.3 + s * .4, 14, 6, hand);
+      for (let i = -1; i <= 1; i++) line(bh.x, bh.y, bh.x + i * 4 + 3, bh.y + 7, 2, BONE);
+      ctx.restore();
+      // goat legs (digitigrade), back leg first
+      for (let i = 1; i >= 0; i--) {
+        const a = (i ? -s : s) * .6, col = i ? '#56391f' : leg;
+        const knee = limb(0, -44, .55 + a, 20, 13, col);
+        const ank = limb(knee.x, knee.y, -.55 + a * .6, 17, 10, col);
+        const hoof = limb(ank.x, ank.y, .25 + a * .3, 9, 7, col);
+        poly([hoof.x - 5, hoof.y - 2, hoof.x + 7, hoof.y - 2, hoof.x + 8, hoof.y + 3, hoof.x - 5, hoof.y + 3], '#2b2118', 2);
+        line(hoof.x + 1, hoof.y - 2, hoof.x + 1, hoof.y + 3, 1.5);
+        for (let k = 0; k < 3; k++) line(knee.x - 7, knee.y - 6 + k * 6, knee.x - 13, knee.y - 1 + k * 6, 1.5, '#3e2a16');
+      }
+      // robe, hunched forward, ragged hem
+      ctx.save(); ctx.translate(0, -44); ctx.rotate(.38);
+      const sw = s * 3;
+      poly([-16, -46, 14, -46, 21, 4 + sw, 15, -2, 9, 8, 2, -1 - sw, -5, 8, -12, 1, -20, 6 + sw], robe, 3);
+      line(-4, -40, 4, -4, 1.5, robeD); line(8, -40, 13, -6, 1.5, robeD);
+      // birch switch behind the belt, then belt
+      for (let k = 0; k < 6; k++) line(-8, -20, -24 - k * 1.5, -2 + k * 3, 1.1, '#6a5640');
+      line(-17, -20, 17, -20, 3, '#5a4630');
+      // chains
+      ctx.setLineDash([5, 3]); ctx.beginPath(); ctx.moveTo(-14, -44); ctx.quadraticCurveTo(0, -22, 16, -30); ctx.lineWidth = 3.5; ctx.strokeStyle = '#141414'; ctx.stroke(); ctx.setLineDash([]);
+      ctx.restore();
+      // head in the hood
+      ctx.save(); ctx.translate(30, -102);
+      poly([-18, 6, -16, -16, 0, -24, 14, -18, 20, 4, 10, 16, -12, 16], robe, 3);
+      ctx.beginPath(); ctx.arc(2, -1, 14, Math.PI * .95, Math.PI * 2.05); ctx.lineWidth = 6; ctx.strokeStyle = fur; ctx.stroke();
+      // ram horns through the hood
+      horn(-12, -16, 11, true);
+      horn(14, -18, 10, false);
+      // face
+      ell(5, 0, 10, 11, skin, 2.5);
+      line(0, -6, 9, -5, 1.2, '#5a4030'); line(1, 5, 6, 6, 1.2, '#5a4030');
+      ell(9, -3, 2.6, 2.4, '#f2c230', 1.2); ell(2, -3, 2.2, 2.2, '#f2c230', 1.2);
+      // long beard
+      poly([-4, 5, 16, 5, 13, 22, 7, 46, 1, 30, -6, 20], '#cfc8bb', 2.5);
+      line(5, 12, 6, 36, 1.2, '#9a9284'); line(10, 12, 9, 28, 1.2, '#9a9284'); line(0, 12, 1, 24, 1.2, '#9a9284');
+      // open mouth with teeth
+      ell(9, 7, 5, 3.6, '#2a0d0a', 1.8);
+      line(6, 5.2, 7, 7, 1.4, BONE); line(11, 5.2, 10.5, 7.2, 1.4, BONE);
+      ctx.restore();
+      // front arm, long, ball in the claw
+      ctx.save(); ctx.translate(24, -80);
+      const fa = limb(0, 0, 1.25 - s * .25, 30, 12, robe);
+      ell(fa.x, fa.y, 8, 6, fur, 2);
+      const fh = limb(fa.x + 2, fa.y, 1.5 - s * .2, 12, 7, hand);
+      ball(fh.x + 8, fh.y + 2, 11);
+      for (let i = -1; i <= 1; i++) line(fh.x + 2, fh.y - 2 + i * 4, fh.x + 12, fh.y - 5 + i * 6, 2, BONE);
+      ctx.restore();
+      ctx.restore();
+    }
+
+    // Generic opponent, drawn facing right, then flipped to face the Krampus.
+    function drawFoe(o) {
+      const T = o.T, k = o.k, s = T.s;
+      let x = KX + (o.x - d) * SQ, y = o.y;
+      if (o.state === 'fly') { x = o.fly.x; y = o.fly.y; }
+      if (x < -80 || x > W + 80) return;
+      if (o.state === 'down' && o.res !== 'Stunned' && o.res !== 'Down' && o.res !== 'Wrestle' && o.t > 1.2) { ctx.globalAlpha = Math.max(0, 1 - (o.t - 1.2) / .8); if (o.t > 2) { ctx.globalAlpha = 1; return; } }
+      ctx.save(); ctx.translate(x, y); ctx.scale(-1, 1);
+      if (o.state === 'fly') ctx.rotate(o.fly.rot);
+      if (o.state === 'down') { ctx.translate(14 * s, -8 * s); ctx.rotate(Math.PI / 2); }
+      ctx.scale(s, s);
+      const sw = o.state === 'up' && state === 'run' ? Math.sin(o.ph) * .35 : 0;
+      const P = {
+        snotling: { skin: '#9bb84f', kit: '#8a5a2a', leg: '#6f8a3a', hip: 30 },
+        goblin: { skin: '#7f9e3e', kit: '#5b3a7a', leg: '#3e2f52', hip: 38 },
+        gnome: { skin: '#e3b48c', kit: '#6b4f32', leg: '#4a5a3a', hip: 36 },
+        skaven: { skin: '#6a5e54', kit: '#4f5b3c', leg: '#4a4038', hip: 44 },
+        orc: { skin: '#5f7f3a', kit: '#6b4f32', leg: '#3e3428', hip: 46 },
+        blackorc: { skin: '#3f4f34', kit: '#2f2b28', leg: '#2a2622', hip: 48 },
+        ogre: { skin: '#c9a27c', kit: '#7a5a1e', leg: '#a8835e', hip: 46 },
+      }[k];
+      const hip = -P.hip;
+      if (k === 'skaven') { ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-8, hip + 4); ctx.quadraticCurveTo(-34, hip + 10 + Math.sin(o.ph) * 5, -52, hip - 8); ctx.lineWidth = 7; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = 3.5; ctx.strokeStyle = '#d99a9a'; ctx.stroke(); ctx.lineCap = 'butt'; }
+      // legs
+      for (let i = 1; i >= 0; i--) {
+        const a = (i ? -sw : sw);
+        const knee = limb(0, hip, a, P.hip * .52, k === 'ogre' ? 15 : 8, P.leg);
+        const foot = limb(knee.x, knee.y, a - .25, P.hip * .48, k === 'ogre' ? 13 : 7, P.leg);
+        ell(foot.x + 4, Math.min(foot.y, -2), k === 'ogre' ? 12 : 8, 4, k === 'skaven' ? '#d99a9a' : '#3a2c1e', 2);
+      }
+      // back arm
+      limb(-4, hip - 28 * (k === 'ogre' ? 1.3 : 1), .5 + sw, k === 'ogre' ? 36 : 26, k === 'ogre' ? 13 : 7, P.skin);
+      // torso
+      if (k === 'ogre') { ell(2, hip - 26, 30, 34, P.skin, 3); ell(4, hip - 8, 24, 14, P.kit, 2.5); ell(10, hip - 20, 10, 9, '#d9b490', 0); }
+      else if (k === 'snotling') ell(0, hip - 12, 11, 14, P.kit, 2.5);
+      else {
+        poly([-12, hip + 2, 12, hip + 2, 13, hip - 34, -13, hip - 34], P.kit, 3);
+        if (k === 'orc' || k === 'blackorc') { ell(-4, hip - 32, 13, 8, k === 'blackorc' ? '#4a4540' : BRONZE, 2.5); line(-12, hip - 14, 12, hip - 14, 3, k === 'blackorc' ? '#55504a' : '#4e3a24'); }
+      }
+      // head
+      const hy = k === 'ogre' ? hip - 66 : k === 'snotling' ? hip - 40 : hip - 46;
+      ctx.save(); ctx.translate(k === 'skaven' ? 6 : 2, hy);
+      if (k === 'snotling') { ell(0, 0, 17, 15, P.skin, 3); poly([10, -4, 28, -14, 14, 4], P.skin, 2); poly([-12, -6, -26, -18, -10, 4], P.skin, 2); ell(8, -2, 3, 3, '#f4e04a', 1.2); ell(13, 6, 4, 2, INK, 0); }
+      else if (k === 'goblin') { ell(0, 0, 12, 12, P.skin, 3); poly([-6, -4, -30, -14, -6, 4], P.skin, 2); poly([8, -2, 22, 4, 9, 6], P.skin, 2); ell(5, -3, 2.4, 2.4, '#e8d36a', 1.2); line(3, 7, 9, 8, 1.6); }
+      else if (k === 'gnome') { ell(0, 0, 11, 11, P.skin, 3); poly([-12, -4, 0, -34, 12, -4], GREEN, 2.5); poly([-6, 4, 14, 2, 8, 22, 0, 16], '#eeeae2', 2); ell(11, 0, 3.5, 3, '#d99a7a', 1.5); ell(5, -3, 2, 2, INK, 0); }
+      else if (k === 'skaven') { ell(0, 0, 11, 10, P.skin, 3); poly([6, -6, 30, 2, 6, 7], P.skin, 2.5); ell(30, 2, 3, 2.6, '#d99a9a', 1.5); ell(4, -3, 2.3, 2.3, '#c23b3b', 0); ell(-5, -11, 6, 6, '#d99a9a', 2); }
+      else if (k === 'ogre') { ell(0, 0, 13, 13, P.skin, 3); ell(9, -3, 2.4, 2.4, INK, 0); line(2, -8, 12, -7, 3); line(4, 7, 13, 6, 2); ctx.fillStyle = '#5a3a1e'; ctx.fillRect(-12, -14, 22, 5); }
+      else { ell(0, 0, 13, 13, P.skin, 3); line(2, -6, 12, -4, 3); ell(8, -2, 2.4, 2.4, k === 'blackorc' ? '#e05a2a' : '#e8d36a', 1); poly([8, 6, 10, -1, 12, 6], BONE, 1.4); if (k === 'blackorc') { ctx.fillStyle = '#2f2b28'; ctx.beginPath(); ctx.arc(-1, -2, 14, Math.PI * .95, Math.PI * 1.9); ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = INK; ctx.stroke(); } }
+      ctx.restore();
+      // front arm, reaching for the Krampus
+      const ay = k === 'ogre' ? hip - 40 : k === 'snotling' ? hip - 16 : hip - 28;
+      limb(6, ay, 1.2 - sw * .5, k === 'ogre' ? 36 : k === 'snotling' ? 14 : 26, k === 'ogre' ? 14 : 7, P.skin);
+      ctx.restore();
+      ctx.globalAlpha = 1;
+      if (o.state === 'down' && o.res === 'Stunned') { ctx.font = '700 14px Inter, sans-serif'; ctx.fillStyle = '#f2c230'; ctx.textAlign = 'center'; ctx.fillText('* * *', x + 10, y - 26); }
+    }
+
+    function crowdRow(y, off, scale) {
+      const cols = [RED, GREEN, BRONZE, '#4a5a6a', '#ece2c8'];
+      const cheer = state === 'td' ? 1 : 0;
+      for (let i = -1; i < 26; i++) {
+        const fx0 = ((i * 40 - off) % (W + 80) + W + 80) % (W + 80) - 40;
+        const bob = Math.sin(performance.now() / (260 - cheer * 120) + i * 1.7) * (1.5 + cheer * 5);
+        ell(fx0, y + bob, 13 * scale, 15 * scale, cols[i % 5 < 0 ? 0 : i % 5], 2);
+        ell(fx0, y - 20 * scale + bob, 9 * scale, 9 * scale, '#e2c3a0', 2);
+        ctx.fillStyle = cols[(i + 2) % 5]; ctx.fillRect(fx0 - 9 * scale, y - 30 * scale + bob, 18 * scale, 5 * scale);
+      }
+    }
+
+    function drawPitch() {
+      // stands
+      ctx.fillStyle = '#2a2420'; ctx.fillRect(0, 0, W, 72);
+      crowdRow(50, (d * SQ * .5) % (W + 80), .9);
+      ctx.fillStyle = '#6b4f32'; ctx.fillRect(0, 62, W, 12); line(0, 62, W, 62, 2.5); line(0, 74, W, 74, 3);
+      // grass with snow
+      ctx.fillStyle = '#4f6b3e'; ctx.fillRect(0, 74, W, H - 74);
+      for (let l = 0; l < LANES; l++) { ctx.fillStyle = l % 2 ? 'rgba(255,255,255,.05)' : 'rgba(0,0,0,.04)'; ctx.fillRect(0, laneY(l) - 50, W, LS); }
+      ctx.fillStyle = 'rgba(244,241,234,.55)';
+      for (let i = 0; i < 14; i++) { const wx = i * 3.7 + 2; const sx = KX + (wx - d) * SQ; if (sx < -100 || sx > W + 100) continue; ctx.beginPath(); ctx.ellipse(sx, 100 + (i * 83) % 290, 46, 12, 0, 0, Math.PI * 2); ctx.fill(); }
+      // square lines and end zones
+      for (let sq = Math.floor(d - 3); sq <= Math.ceil(d + 10); sq++) {
+        if (sq < 0 || sq > 26) continue;
+        const sx = KX + (sq - d) * SQ;
+        line(sx, 76, sx, H, sq === START || sq === TD ? 6 : 1, sq === START || sq === TD ? '#f4f1ea' : 'rgba(244,241,234,.22)');
+      }
+      const ez = KX + (TD - d) * SQ;
+      if (ez < W) { ctx.fillStyle = 'rgba(155,28,28,.28)'; ctx.fillRect(ez + 3, 76, SQ, H - 76); ctx.save(); ctx.translate(ez + SQ / 2 + 4, 250); ctx.rotate(-Math.PI / 2); ctx.font = '400 30px Anton, sans-serif'; ctx.fillStyle = 'rgba(244,241,234,.8)'; ctx.textAlign = 'center'; ctx.fillText('END ZONE', 0, 10); ctx.restore(); }
+      const sz = KX + (START - d) * SQ;
+      if (sz > -SQ) { ctx.fillStyle = 'rgba(27,23,18,.18)'; ctx.fillRect(sz - SQ, 76, SQ - 3, H - 76); }
+      // bottom sideline marking
+      line(0, H - 8, W, H - 8, 3, 'rgba(244,241,234,.7)');
+    }
+
+    // Block dice
+    function blockDie(x, y, face, hi, dim) {
+      ctx.globalAlpha = dim ? .45 : 1;
+      ctx.fillStyle = '#f4f1ea'; ctx.lineWidth = hi ? 4 : 2.5; ctx.strokeStyle = hi ? RED : INK;
+      ctx.beginPath(); ctx.rect(x - 22, y - 22, 44, 44); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = INK; ctx.strokeStyle = INK;
+      if (face === 'skull') { ell(x, y - 3, 11, 10, INK, 0); ctx.fillRect(x - 6, y + 4, 12, 7); ell(x - 4, y - 4, 3, 3, '#f4f1ea', 0); ell(x + 4, y - 4, 3, 3, '#f4f1ea', 0); }
+      else if (face === 'both') { line(x - 8, y - 12, x - 8, y + 8, 3); poly([x - 13, y + 4, x - 3, y + 4, x - 8, y + 12], INK, 1); line(x + 8, y - 12, x + 8, y + 8, 3); poly([x + 3, y + 4, x + 13, y + 4, x + 8, y + 12], INK, 1); }
+      else if (face === 'push') { line(x - 12, y, x + 6, y, 4); poly([x + 4, y - 8, x + 14, y, x + 4, y + 8], INK, 1); }
+      else if (face === 'stumble') { line(x - 12, y + 4, x + 4, y + 4, 4); poly([x + 2, y - 4, x + 12, y + 4, x + 2, y + 12], INK, 1); ctx.fillRect(x - 2, y - 15, 4, 9); ctx.fillRect(x - 2, y - 4, 4, 3); }
+      else { const pts = []; for (let i = 0; i < 16; i++) { const r = i % 2 ? 6 : 15, a = i * Math.PI / 8; pts.push(x + Math.cos(a) * r, y + Math.sin(a) * r); } poly(pts, RED, 1.5); }
+      ctx.globalAlpha = 1;
+    }
+    const LABEL = { skull: 'Skull', both: 'Both Down', push: 'Push', stumble: 'Stumble', pow: 'Pow' };
+    function drawBlock() {
+      const b = blk, rolling = b.t < .5;
+      const bw = 470, bh = 150, bx = W - bw - 16, by = 88, cx = bx + bw / 2;
+      ctx.fillStyle = 'rgba(239,230,210,.95)'; ctx.fillRect(bx, by, bw, bh);
+      ctx.lineWidth = 3; ctx.strokeStyle = b.blitzing ? RED : INK; ctx.strokeRect(bx, by, bw, bh);
+      ctx.font = '700 12px Inter, sans-serif'; ctx.fillStyle = b.blitzing ? RED : INK; ctx.textAlign = 'center';
+      ctx.fillText((b.blitzing ? 'BLITZ WITH JUGGERNAUT' : 'BLOCK') + ' · ' + b.name.toUpperCase() + (b.ast ? ' +' + b.ast + (b.ast === 1 ? ' ASSIST' : ' ASSISTS') : '') + ' · ' + b.n + (b.n === 1 ? ' DIE' : ' DICE') + (b.theirs ? ', THEY PICK' : ''), cx, by + 20);
+      const x0 = cx - (b.n - 1) * 30;
+      for (let i = 0; i < b.n; i++) {
+        const f = rolling ? FACE[d6() - 1] : b.dice[i];
+        blockDie(x0 + i * 60, by + 56, f, !rolling && i === b.pick, !rolling && i !== b.pick);
+      }
+      if (!rolling) {
+        ctx.font = '400 24px Anton, sans-serif'; ctx.fillStyle = b.krampusDown ? RED : INK; ctx.fillText(b.title.toUpperCase(), cx, by + 112);
+        ctx.font = '500 13px Inter, sans-serif'; ctx.fillStyle = INK; ctx.fillText(b.detail || LABEL[b.dice[b.pick]] + ' picked.', cx, by + 136);
+      }
+    }
+
+    function draw() {
+      drawPitch();
+      // sprites sorted by depth
+      const list = foes.filter((o) => o.state !== 'gone' && o.state !== 'fly').map((o) => ({ y: o.y, o }));
+      list.push({ y: ky + .1, k: true });
+      list.sort((a, b) => a.y - b.y);
+      for (const it of list) {
+        if (it.k) {
+          if (armed) { ctx.fillStyle = 'rgba(155,28,28,.35)'; ctx.beginPath(); ctx.ellipse(KX + 10, ky - 2, 46, 12, 0, 0, Math.PI * 2); ctx.fill(); }
+          else { ctx.fillStyle = 'rgba(0,0,0,.2)'; ctx.beginPath(); ctx.ellipse(KX + 6, ky - 2, 34, 8, 0, 0, Math.PI * 2); ctx.fill(); }
+          drawKrampus(KX, ky, state === 'down' || (blk && blk.applied && blk.krampusDown) || state === 'over');
+        } else drawFoe(it.o);
+      }
+      for (const o of foes) if (o.state === 'fly') drawFoe(o);
+      // floating results
+      for (const f of fx) {
+        ctx.globalAlpha = Math.max(0, 1 - f.t / 1.6);
+        ctx.font = '400 26px Anton, sans-serif'; ctx.textAlign = 'center'; ctx.lineWidth = 5; ctx.strokeStyle = '#f4f1ea'; ctx.strokeText(f.text, f.x, f.y); ctx.fillStyle = f.col; ctx.fillText(f.text, f.x, f.y);
+        ctx.globalAlpha = 1;
+      }
+      ctx.fillStyle = 'rgba(255,255,255,.9)';
+      for (const f of flakes) { ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill(); }
+      if (blk) drawBlock();
+      // distance and time
+      if (state !== 'ready') {
+        ctx.font = '400 26px Anton, sans-serif'; ctx.textAlign = 'right'; ctx.lineWidth = 4; ctx.strokeStyle = '#2a2420';
+        const left = Math.max(0, TD - d);
+        const txt = state === 'td' ? 'TOUCHDOWN!' : left.toFixed(1) + ' SQ TO GO · ' + t.toFixed(1) + ' S';
+        ctx.fillStyle = state === 'td' ? '#f2c230' : '#f4f1ea'; ctx.fillText(txt, W - 18, 36);
+      }
+    }
+
+    let last = performance.now();
+    function loop(now) {
+      const dt = Math.min(.05, (now - last) / 1000); last = now;
+      update(dt); draw();
+      requestAnimationFrame(loop);
+    }
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(loop));
+  })();
+  </script>
+</Base>

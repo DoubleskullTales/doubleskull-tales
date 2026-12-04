@@ -1,17 +1,25 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Mini games" image="/images/play-sideline-slide.jpg" description="Mini games from Doubleskull Tales: throw a goblin through Krampusbowl weather, slide as close to the sideline as you dare, or hold the line as a Flesh Golem.">
+<Base title="Mini games" image="/images/play-sideline-slide.jpg" description="Mini games from Doubleskull Tales: run the Krampus to the end zone, throw a goblin through Krampusbowl weather, slide as close to the sideline as you dare, or hold the line as a Flesh Golem.">
   <div class="page pl-page">
     <p class="pl-kicker">Play in your browser</p>
     <h1>Mini games</h1>
-    <p class="pl-intro"><em>Three ways to lose a player before kick-off. All run in your browser, all are free, and all keep your best score only on your device.</em></p>
+    <p class="pl-intro"><em>Four ways to lose a player before kick-off. All run in your browser, all are free, and all keep your best score only on your device.</em></p>
 
     <!-- Newest game first: put a new game at the top with class "pl-new" and remove "pl-new" from the previous one. -->
     <div class="pl-grid">
-      <a class="pl-card pl-new" href="/play/plant-your-feet/">
-        <img class="pl-img" src="/images/flesh-golem-sideline.jpg" alt="A red, spiky beast tries to shove a stitched-together golem into a rowdy crowd at the sideline." width="1376" height="768" />
-        <span class="pl-label"><span class="pl-badge">New</span> Stand Firm</span>
+      <a class="pl-card pl-new" href="/play/run-krampus-run/">
+        <img class="pl-img" src="/images/krampus-and-friends.jpg" alt="The Krampus in a ragged red robe holds a spiked ball, two goblins peek out of the basket on his back, two black orcs stand with their arms crossed." width="1376" height="768" />
+        <span class="pl-label"><span class="pl-badge">New</span> Krampusbowl edition</span>
+        <span class="pl-title">Run Krampus Run</span>
+        <span class="pl-text">Strength 5, Juggernaut, Claw and Mighty Blow. Run the Krampus and the ball through goblins, gnomes, skaven, orcs and ogres into the end zone. Three horns, three mistakes.</span>
+        <span class="pl-best" data-key="dst-run-krampus-run-best" data-unit="points" data-dec="0"></span>
+        <span class="btn dark pl-btn">Play Run Krampus Run</span>
+      </a>
+      <a class="pl-card" href="/play/plant-your-feet/">
+        <img class="pl-img" src="/images/flesh-golem-sideline.jpg" alt="A red, spiky beast tries to shove a stitched-together golem into a rowdy crowd at the sideline." width="1376" height="768" loading="lazy" />
+        <span class="pl-label">Stand Firm</span>
         <span class="pl-title">Plant Your Feet</span>
         <span class="pl-text">You are a Flesh Golem with your back to the crowd. A Blood Beast with Frenzy wants you in the stands. Hold your ground, or give way on purpose and spring the trap.</span>
         <span class="pl-best" data-key="dst-plant-your-feet-best" data-unit="points" data-dec="0"></span>
