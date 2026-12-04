@@ -44,7 +44,7 @@ Skaven are the most popular race of the weekend with five teams: Rodent Rhapsody
 
 A word of warning for the rat pack: in our [winter forecast](/tales/krampusbowl-weather/), rats and runners got the full three snowflakes in three of the four winter results. Let's hope the dice stay Brisk.
 
-The little ones are well represented too. Three Snotling, two Goblin and two Gnome teams make seven contenders for Best Stunty.
+The little ones are well represented too. Three Snotling, two Goblin, two Gnome and two Ogre teams make nine contenders for Best Stunty.
 
 ## Last year's podium, reshuffled
 
