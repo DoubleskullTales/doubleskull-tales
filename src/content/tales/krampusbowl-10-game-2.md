@@ -8,7 +8,7 @@ head: "/images/head-krampusbowl-10-game-2.jpg"
 imageCaption: "Krampus has many ways to say hello. This is the rudest one. Illustration: AI-generated."
 ---
 
-Game 2 of Krampusbowl 10 sent me to Lazybull and Last Squeakmas, Skaven with a Rat Ogre, two blitzers and two Gutter Runners. Both of us had lost game 1 by a single touchdown. Both of us needed points.
+Game 2 of Krampusbowl 10 sent me to Lazybull and Last Squeakmas, Skaven with a Rat Ogre, two blitzers and two Gutter Runners. Both of us had lost game 1. Both of us needed points.
 
 I got two of them. I also got ten casualties. Here's how, and why I'm happy with the trade.
 

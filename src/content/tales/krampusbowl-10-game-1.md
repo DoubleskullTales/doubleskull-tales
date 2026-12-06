@@ -73,9 +73,9 @@ Eight ticks would bring Friends with the Ref. Three to go: a sent-off, Steal Chr
 <tr><td class="win">7</td><td class="l">Fouls</td><td>3</td></tr>
 <tr><td>0</td><td class="l">Sent off</td><td>0</td></tr>
 <tr><td>2</td><td class="l">Bribes used</td><td>1</td></tr>
-<tr><td>1</td><td class="l">Tournament points</td><td class="win">5</td></tr>
+<tr><td>0</td><td class="l">Tournament points</td><td class="win">5</td></tr>
 </table>
-<p class="tape-note">Points as per the Krampusbowl rules: 5 for a win by two or more, 1 for a loss with one touchdown.</p>
+<p class="tape-note">Points as per the Krampusbowl rules: 5 for a win by two or more, 0 for a loss by two or more.</p>
 
 ## The casualty race
 
