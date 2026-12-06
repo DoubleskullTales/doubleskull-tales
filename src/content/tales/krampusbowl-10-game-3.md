@@ -77,9 +77,7 @@ Lesson learned. Next time those skills probably go somewhere else.
 
 Grax and his Wild Christmas Orcs won Krampusbowl 10 with three wins and 13 points, ahead of Rampant Greenskins and aFromage's Mighty Mouse. Paradice did well too: Tok Janne finished fourth with his Dwarfs, Smaug fifth with Ruprechts Raiders.
 
-And a small one for the goblin fans. Murxl the coach scored the most touchdowns of the tournament, seven with his Skaven. JB was fourth with six. Murxl and JB the goblins scored zero between them. I'll have a word.
-
-A big thank you to Outcaarst and everyone who made Krampusbowl 10 happen. See you at number 11. The snow globe stays here until then.
+A big thank you to Outcaarst and everyone who made Krampusbowl 10 happen. See you at number 11. The snow globe stays here. For good.
 
 ## Read more
 
