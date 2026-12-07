@@ -99,7 +99,7 @@ The grudge against the Rat Ogre is written in the book. And the new number 2 on 
 
 ## Next up: the Tiax Drifters
 
-Round 5 of the Ruins of Mordheim sends the Oathkeepers to the Tiax Drifters, burnsy87's Relic Slann. Frog-like, high-jumping, every one of them with Regeneration, and backed by a line of Saurus Temple Guards.
+Round 5 of the Ruins of Mordheim sends the Oathkeepers to the Tiax Drifters, burnsy87's Relic Slann. Dead frogs, raised again by Slann magic, which is why every one of them comes with Regeneration. High-jumping, hard to keep down, and backed by a line of Saurus Temple Guards.
 
 <table class="tape">
 <tr><th class="r">Oathkeepers</th><th class="m">vs</th><th class="g">Tiax Drifters</th></tr>
