@@ -139,16 +139,16 @@ const sel = (min: number, max: number, suffix = '') => Array.from({ length: max 
     <h2>How the Pass Desk counts</h2>
     <ul class="pd-rules">
       <li>Pass: roll against Passing Ability. Quick 0, Short -1, Long -2, Long Bomb -3, -1 for each player marking the thrower (not with Nerves of Steel), -1 in Very Sunny weather. Accurate gives +1 on Quick and Short, Cannoneer +1 on Long and Long Bomb.</li>
-      <li>A natural 6 is always accurate. A natural 1, or 1 or less after modifiers, is a fumble and a turnover. Safe Pass turns a natural 1 into keeping the ball. Any other failed roll is inaccurate and scatters three times, which the Pass Desk counts as not caught.</li>
+      <li>A natural 6 is always accurate. A natural 1, or less than 1 after modifiers, is a fumble and a turnover (Designer's Commentary, November 2026). A total of exactly 1 is inaccurate. Safe Pass turns a natural 1 into keeping the ball. Any other failed roll is inaccurate and scatters three times, which the Pass Desk counts as not caught.</li>
       <li>Interception: Agility test at -3 against an accurate pass and -2 against an inaccurate one, -1 for each player marking him, -1 in Pouring Rain. Very Long Legs +2, Extra Arms +1, Stunty -1. Cloud Burster stops it. Your re-rolls can't stop it.</li>
       <li>Catch: Agility test, -1 for each player marking the receiver (not with Nerves of Steel), -1 in Pouring Rain, +1 for Diving Catch and Extra Arms. A dropped pass is a turnover.</li>
       <li>Re-rolls: Pass re-rolls a failed pass, Catch a failed catch, Pro (thrower only) a 3+ re-roll once. The team re-roll goes where it helps most: often it's better to keep it for the catch. In a Blizzard only Quick and Short Passes are allowed.</li>
       <li>Disturbing Presence: -1 to the pass, throw, catch or interception for each opposing player with it within 3 squares.</li>
       <li>Loner: before a team re-roll, roll the Loner number or higher. Miss it and the re-roll is gone. Thrower and receiver each use their own Loner.</li>
       <li>Throw Team-mate: Quick or Short range only. Roll against Passing Ability: Quick 0, Short -1, -1 per marker, Strong Arm +1, -1 in Very Sunny weather. Natural 6 or a pass is superb, a natural 1 or 1 or less after modifiers is fumbled, anything else is subpar.</li>
-      <li>Superb and subpar throws scatter three times from the target square (Bullseye: a superb throw lands in the target square). A fumbled throw bounces from the thrower. Landing: Agility test, -1 after a subpar or fumbled throw, -1 per marker on the landing square. Where exactly he lands, and whether that square is free, isn't counted.</li>
+      <li>Superb and subpar throws scatter three times from the target square. Bullseye: a superb throw scatters only twice, and one scatter may be re-rolled. The Pass Desk re-rolls the second scatter if it misses, so a superb throw comes back to the target square 15 times in 64 (23%). A fumbled throw bounces from the thrower. Landing: Agility test, -1 after a subpar or fumbled throw, -1 per marker on the landing square. Where exactly he lands, and whether that square is free, isn't counted.</li>
       <li>Always Hungry: roll a D6 before the throw. On a 1, roll again: another 1 and he's eaten, otherwise he squirms free and it's a fumbled throw. The Pass Desk lets you use Pro or the team re-roll on the first roll.</li>
-      <li>Swoop: instead of scattering, he moves D6 squares in a D6 direction on the throw template and may re-roll the landing. The Pass Desk counts the re-roll, not where he ends up. After a fumbled throw, or a superb throw with Bullseye, there's no scatter to skip, so no re-roll.</li>
+      <li>Swoop: instead of scattering, he moves D6 squares in a D6 direction on the throw template and may re-roll the landing. The Pass Desk counts the re-roll, not where he ends up. After a fumbled throw there's no scatter to skip, so no re-roll.</li>
       <li>Not included: Hail Mary Pass, Leader, Throw Bomb, Kick Team-mate, and where an inaccurate pass ends up.</li>
     </ul>
     <p>Rather run it in? One does the dodges and rushes, the other does the hitting.</p>
@@ -245,5 +245,5 @@ const sel = (min: number, max: number, suffix = '') => Array.from({ length: max 
       :global(.pd-ax) { font-size: .5rem; }
     }
   </style>
-  <script is:inline src="/pass-desk.js" defer></script>
+  <script is:inline src="/pass-desk.js?v=2026-12" defer></script>
 </Base>

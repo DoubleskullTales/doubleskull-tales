@@ -41,7 +41,7 @@
 
     function face(f) { // result of one pass die
       if (f === 6 || (f !== 1 && f + passMod >= PA)) return 'acc';
-      if (f === 1 || f + passMod <= 1) return (f === 1 && t.safePass) ? 'stumble' : 'fumble';
+      if (f === 1 || f + passMod < 1) return (f === 1 && t.safePass) ? 'stumble' : 'fumble';
       return 'inacc';
     }
     function one(k) { var r = {}; CATS.forEach(function (q) { r[q] = 0; }); r[k] = 1; return r; }
@@ -98,6 +98,7 @@
 
 
   // Throw Team-mate: Quick or Short only. Outcomes for the thrown player.
+  var BULLSEYE_HOME = 15 / 64;
   var TCATS = ['target', 'feet', 'feetFumble', 'fell', 'eaten'];
   var TU = { target: 1.02, feet: 1, feetFumble: 0.1, fell: 0, eaten: -0.2 };
   function calcTTM(o) {
@@ -114,11 +115,14 @@
     // landing test, team re-roll may still be there
     function land(kind, tr) {
       var m = landBase + (kind === 'superb' ? 0 : -1), pl = test(AG, m);
-      var okCat = kind === 'superb' ? (t.bullseye ? 'target' : 'feet') : kind === 'subpar' ? 'feet' : 'feetFumble';
-      var once = function (rest) { return mix([{ w: pl, d: one(okCat) }, { w: 1 - pl, d: rest }]); };
+      var okCat = kind === 'superb' ? 'feet' : kind === 'subpar' ? 'feet' : 'feetFumble';
+      // Bullseye (Nov 2026): superb throw scatters twice, one scatter may be re-rolled.
+      // Back in the target square = second scatter opposite the first: 1/8, re-roll a miss: 1/8 + 7/8 * 1/8 = 15/64
+      var okD = (kind === 'superb' && t.bullseye) ? mix([{ w: BULLSEYE_HOME, d: one('target') }, { w: 1 - BULLSEYE_HOME, d: one('feet') }]) : one(okCat);
+      var once = function (rest, ok) { return mix([{ w: pl, d: ok || okD }, { w: 1 - pl, d: rest }]); };
       var opts = [once(one('fell'))];
-      var swoops = p.swoop && kind !== 'fumbled' && !(kind === 'superb' && t.bullseye);
-      if (swoops) opts.push(once(once(one('fell')))); // Swoop: skip the scatter, re-roll the landing
+      var swoops = p.swoop && kind !== 'fumbled';
+      if (swoops) opts.push(once(once(one('fell'), one(okCat)), one(okCat))); // Swoop: skip the scatter, re-roll the landing
       if (tr) opts.push(once(mix([{ w: lonerP, d: once(one('fell')) }, { w: 1 - lonerP, d: one('fell') }])));
       return best(opts);
     }
@@ -298,7 +302,7 @@
         $('pd-needs').innerHTML = nd;
         $('pd-rows').innerHTML = rowsHtml(r.dist, TCATS, TLABELS);
         var reT = st.teamRR || st.tthrower.pro;
-        $('pd-facts').innerHTML = (reT ? 'Without any re-rolls: <strong>' + pct(r.rawComplete) + '</strong> lands on his feet. ' : '') + (st.thrown.swoop ? 'With Swoop he skips the scatter and drifts D6 squares in a D6 direction instead, with a re-roll on the landing.' : st.tthrower.bullseye ? '' : 'Even a superb throw scatters three squares from the target before he lands.');
+        $('pd-facts').innerHTML = (reT ? 'Without any re-rolls: <strong>' + pct(r.rawComplete) + '</strong> lands on his feet. ' : '') + (st.thrown.swoop ? 'With Swoop he skips the scatter and drifts D6 squares in a D6 direction instead, with a re-roll on the landing.' : st.tthrower.bullseye ? 'With Bullseye a superb throw scatters only twice and one scatter can be re-rolled, so about 23% of superb throws bring him back down in the target square.' : 'Even a superb throw scatters three squares from the target before he lands.');
         return;
       }
       var o = { band: band, thrower: st.thrower, catcher: st.catcher, intercept: st.intercept, interceptor: st.interceptor, teamRR: st.teamRR, weather: st.weather };
