@@ -72,6 +72,6 @@ One more detail for the scrapbook: lineman Mjonlir II has Hatred (elf). There ar
 
 ## The call
 
-Last time the author was only allowed to predict a Reapers win, and got a draw. This time the editor has relaxed the rules. The Bandits have more team value, more re-rolls, more armour and their full squad. The Reapers have speed, horns and a journeyman goblin. The Bandits go in as favourites. The author would like it noted that he disagrees. Match report to follow.
+Last time the author was only allowed to predict a Reapers win, and got a draw. This time the editor has relaxed the rules. The Bandits have more team value, more re-rolls, more armour and their full squad. The Reapers have speed, horns and a journeyman goblin. The Bandits go in as favourites. The author would like it noted that he disagrees. The result is in: read the [match report](/tales/owaf-bandits-match-report/).
 
 You can follow both teams on fumbbl: [Grim Reapers](https://fumbbl.com/t/1296923) and [Red-Nosed Bandits](https://fumbbl.com/t/1297160), plus the whole [OWAF league](https://fumbbl.com/p/group?op=view&group=18365). The [Round 1 report](/tales/owaf-snakebite-match-report/) is still up.
