@@ -91,6 +91,6 @@ One round to go, and the Oathkeepers get the leaders. Meanandugl's Avelorn Longb
 
 Avelorn means elves, and fast ones. Emma and Alanis both have Agility 1+, Glingaeriel is a Handmaiden who has added two points of Strength and Tackle. One of the linewomen, Elaina, has Hatred against Treemen. She's a week late.
 
-The Slayers know what they want from this one: something to hit that doesn't get thrown back at them. Match report to follow.
+The Slayers know what they want from this one: something to hit that doesn't get thrown back at them. How that went is in the [match report](/tales/oathkeepers-avelorn-match-report/).
 
 You can follow both teams on fumbbl: [Karak Kadrin Oathkeepers](https://fumbbl.com/t/1073733), [True Roots of Khaine](https://fumbbl.com/t/872475) and [Avelorn Longbows](https://fumbbl.com/t/1207016). The [full match on fumbbl](https://fumbbl.com/p/match?id=4766306) and our [preview of this game](/tales/oathkeepers-true-roots-preview/) are still up.
