@@ -8,13 +8,23 @@ head: "/images/head-nibblers-tree.jpg"
 imageCaption: "Rhett Brool and Woody Barkman, settling it. Illustration: AI-generated."
 ---
 
-The preview made the Reapers favourites, and the author said that made him uncomfortable. He should have listened to himself. The Nippon Nibblers, a team that hadn't played a single game this season, beat the Grim Reapers 2-1 with a touchdown in the very last turn. And one Reaper isn't coming home.
+On paper this was the easy one. The Grim Reapers came in with a full squad, third in the group and 345k ahead in team value. The Nippon Nibblers came in without a single game played this season. They won 2-1, with a touchdown in the very last turn. And one Reaper isn't coming home.
 
 Full disclosure, one more time: the Reapers are coached by this paper's own Lewdgrip. No salt needed today. He's got plenty.
 
+## Meet the Nibblers
+
+Two rounds, two games that never kicked off, two defeats in the table. Then the Nibblers got a new coach. squidface is out, VinnyTheFish is in, and the clipboard stays with the seafood.
+
+They're halflings from Nippon, and according to fumbbl's background page they won the All-Nippon Eating Championship 27 times. They also bring an Oni, a Sumo, two ninjas and a squad of Kamikaze Halflings, who strap on wings and wait for somebody big to throw them at you.
+
+<figure class="photo"><img src="/images/nibblers-hero.jpg" alt="Illustration: a laughing halfling with a straw hat and home-made wings flies towards a horrified goblin in a pink and purple jersey, thrown by a purple-skinned Oni in the background." loading="lazy"><figcaption>What the Reapers were worried about. Illustration: AI-generated.</figcaption></figure>
+
+One of their throwers, the Treekin Bonsai Bob, was out injured. So VinnyTheFish took his 345k in inducements and hired a bigger tree: Woody Barkman, Treeman, strength 6, armour 11+. He added a Team Mascot, two temp agency cheerleaders and a Halfling Master Chef. Remember the tree. Remember the chef, too.
+
 ## The chef was hungry
 
-We wrote that the Halfling Master Chef can steal re-rolls. He rolled 6, 6, 6 and took three of the Reapers' four before anybody had touched the ball. That triple is a 1 in 216 shot.
+A Halfling Master Chef steals re-rolls. This one rolled 6, 6, 6 and took three of the Reapers' four before anybody had touched the ball. That triple is a 1 in 216 shot.
 
 Then came the one bit of justice. The kick-off event was a Dodgy Snack, and it hit Percival Smythe, the Nibblers' own star. A team with 27 eating titles lost its best player to something he ate. He was back for the next drive.
 
@@ -28,13 +38,13 @@ The Reapers' reply was one block. Bullspike Slamfist, two dice, two skulls, no r
 
 Rhett Brool did better. He dodged into the cage, needed Break Tackle to stay on his feet, and flattened Ramen Run. Two turns later he shoved him into the crowd. Kicker Jonah Jugular got the Reapers' first casualty of the day, on Dim-Sum Dan, and Grandshank Masherhoof took Dirk Iron-Jaw out with a niggling injury. For a while it looked like a normal afternoon for minotaurs.
 
-Except that both of them kept losing their temper at the wrong moment. Twice in the half, Rhett and Grandshank rolled a 1 for Unchannelled Fury in the same turn. The second time cost the Reapers their blitz on Mochi Mike, who had just picked up the ball in traffic, jumped over the people in his way and left. In turn 7 he scored. Our preview called him "the quickest way to an unexpected touchdown", so we can't claim to be surprised. 0-1.
+Except that both of them kept losing their temper at the wrong moment. Twice in the half, Rhett and Grandshank rolled a 1 for Unchannelled Fury in the same turn. The second time cost the Reapers their blitz on Mochi Mike, who had just picked up the ball in traffic, jumped over the people in his way and left. In turn 7 he scored. MA 8, AG 2+, Dodge and Leap: this is what ninjas are for. 0-1.
 
 There was time for Bullspike to roll a second double skull. He used it.
 
 ## Second half: up, down, up
 
-This time the chef only found one re-roll, and the Reapers looked like themselves. In two turns Bullspike hurt Vance Blood-Stone, Grandshank hurt Sticky-Rice San, and Rhett knocked over Woody Barkman, the big tree the Nibblers had hired for the day. Gilthy Figgis and Ardo Snakebite took turns fouling Pastor Gruel until he was out cold. The Pastor has Sneaky Git and Quick Foul himself, so he knows how it goes.
+This time the chef only found one re-roll, and the Reapers looked like themselves. In two turns Bullspike hurt Vance Blood-Stone, Grandshank hurt Sticky-Rice San, and Rhett knocked over Woody Barkman, the hired tree. Gilthy Figgis and Ardo Snakebite took turns fouling Pastor Gruel until he was out cold. The Pastor has Sneaky Git and Quick Foul himself, so he knows how it goes.
 
 Then, with Fornt Quickfoot waiting in the end zone, Furrut Ringtail went for the short pass and rolled a 1. The ball fell at his feet.
 
@@ -73,9 +83,9 @@ He leaves behind a pair of dented purple shoulder plates and one very quiet Gran
 - **Jonah Jugular** celebrated his casualty by growing a second head. Skaven medicine has no further comment.
 - **The chef** took four re-rolls over the two halves. Tip included.
 
-## The call, revisited
+## Credit where it's due
 
-Reapers to win, we said, and somebody in pink to get hit by a flying halfling. Wrong twice. VinnyTheFish hired a tree with Strong Arm, and the match stats don't show a single halfling landing. Congratulations to him on a first win with his new team. It was well earned.
+All that worrying about flying halflings, and the match stats don't show a single landing. VinnyTheFish didn't need the air force. He won it on foot, with a ninja and a tree. Congratulations to him on a first win with his new team. It was well earned.
 
 ## Next up: Sartosa Spleenrippers
 
@@ -83,4 +93,4 @@ The Reapers are still third in the group with four points. Round 4 sends them to
 
 The vacancy at number 4 has already been filled. The new minotaur has no SPP, no games and a familiar name: Rhett Brool II. The club hasn't commented on the family tree. After today, we'd avoid the word.
 
-Match details on fumbbl: [the match](https://fumbbl.com/p/match?id=4767543), [Grim Reapers](https://fumbbl.com/t/1296923) and [Nippon Nibblers](https://fumbbl.com/t/1327209). The [preview](/tales/owaf-nibblers-preview/) is still up.
+Match details on fumbbl: [the match](https://fumbbl.com/p/match?id=4767543), [Grim Reapers](https://fumbbl.com/t/1296923) and [Nippon Nibblers](https://fumbbl.com/t/1327209). The [Round 2 report](/tales/owaf-bandits-match-report/) is still up.
