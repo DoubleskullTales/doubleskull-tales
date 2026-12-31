@@ -20,9 +20,9 @@ Here's who plays where, who meets whom on matchday 1, and what's different this 
 
 **A new tiebreaker.** Two teams can now finish level on points without ever having met, so we need a new way to separate them. First comes TD difference. If that's level too, it's Buchholz Cut 1: add up the points of all your opponents, leave out the weakest one, and the higher total wins. That way a tough schedule counts for something, and it hurts less if one of your opponents drops out. Still level? Then the dice decide, as they usually do.
 
-**New faces for hire.** The list of Star Mercenaries has grown again. There are plenty of new names on it, and some familiar ones are back too.
+**New faces for hire.** The list of Star Mercenaries has grown again. There are plenty of new names on it, and some familiar ones are back too. We start with three of the new ones.
 
-<a class="play-cta" href="/tales/star-mercenaries/"><img src="/images/head-star-mercs.jpg" alt="" width="240" height="240" loading="lazy"><span class="play-cta-text"><span class="play-cta-label">Team Portraits</span><span class="play-cta-title">Have Boots, Will Travel</span><span class="play-cta-sub">How a Paradice player ends up with a price tag.</span></span><span class="btn dark play-cta-btn">Read the tale</span></a>
+<a class="play-cta" href="/tales/new-season-new-price-tags/"><img src="/images/head-mercs-s6.jpg" alt="" width="240" height="240" loading="lazy"><span class="play-cta-text"><span class="play-cta-label">The Daily Skull</span><span class="play-cta-title">New Season, New Price Tags</span><span class="play-cta-sub">Meet Zenomion, Dhandeddel and Pop Seeker Useless.</span></span><span class="btn dark play-cta-btn">Read the tale</span></a>
 
 The November errata also apply from this season on. If you haven't read them yet, your Big Uns would like a word.
 
