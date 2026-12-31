@@ -18,7 +18,7 @@ Here's who plays where, who meets whom on matchday 1, and what's different this 
 
 **Seven matchdays, nine rivals.** When registration opened, we wrote that everyone plays everyone in their division. With ten teams per division and seven matchdays, that no longer works. Every team plays seven games and misses two of its rivals.
 
-**A new tiebreaker.** Two teams can now finish level on points without ever having met, so the tiebreaker has to change. How it will work hasn't been decided yet. We'll report as soon as it has.
+**A new tiebreaker.** Two teams can now finish level on points without ever having met, so we need a new way to separate them. First comes TD difference. If that's level too, it's Buchholz Cut 1: add up the points of all your opponents, leave out the weakest one, and the higher total wins. That way a tough schedule counts for something, and it hurts less if one of your opponents drops out. Still level? Then the dice decide, as they usually do.
 
 **New faces for hire.** The list of Star Mercenaries has grown again. There are plenty of new names on it, and some familiar ones are back too.
 
