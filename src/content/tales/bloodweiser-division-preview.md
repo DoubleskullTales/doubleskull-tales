@@ -81,4 +81,10 @@ You read all this and you know better? Good. From today you can call every game 
 
 Your correspondent plays in Orcidas this season, so for once he can watch this division without a conflict of interest. Happy New Year, and may your first roll of 2027 be a good one.
 
+Beer was only the start. The other two divisions have had their inspection as well: in Orcidas we measured everybody's feet, and for Dead Bull we read the small print on the bottle.
+
+<a class="play-cta" href="/tales/orcidas-division-preview/"><img src="/images/head-orcidas.jpg" alt="" width="240" height="240" loading="lazy"><span class="play-cta-text"><span class="play-cta-label">Division preview</span><span class="play-cta-title">If the Boot Fits</span><span class="play-cta-sub">The ten teams of Orcidas, and their shoe size.</span></span><span class="btn dark play-cta-btn">Read the tale</span></a>
+
+<a class="play-cta" href="/tales/dead-bull-division-preview/"><img src="/images/head-dead-bull.jpg" alt="" width="240" height="240" loading="lazy"><span class="play-cta-text"><span class="play-cta-label">Division preview</span><span class="play-cta-title">Read the Label First</span><span class="play-cta-sub">The ten teams of Dead Bull, and the side effects.</span></span><span class="btn dark play-cta-btn">Read the tale</span></a>
+
 <a class="play-cta" href="/tales/season-6-divisions/"><img src="/images/head-season6-divisions.jpg" alt="" width="240" height="240" loading="lazy"><span class="play-cta-text"><span class="play-cta-label">Season 6</span><span class="play-cta-title">Thirty Coaches, Three Divisions</span><span class="play-cta-sub">All the teams, and everything that's new this season.</span></span><span class="btn dark play-cta-btn">Read the tale</span></a>
