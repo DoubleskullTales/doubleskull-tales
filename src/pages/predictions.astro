@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Season 6 prediction game" image="/images/season6-divisions-emblems.jpg" description="Call every game of the Paradice League Season 6 group stage: home win, draw or away win. Plus the season calls for touchdowns, casualties and fouls.">
+  <div class="page pg-page">
+    <p class="pg-kicker">Paradice League &middot; Season 6</p>
+    <h1>The prediction game</h1>
+    <p class="pg-intro"><em>Everybody knows how the game will end. Here you can prove it. Pick your coach name, call the matchday, and see who really understands this league.</em></p>
+    <div id="predictions"><p class="pg-lead">Loading the prediction game...</p></div>
+    <noscript><p>The prediction game needs JavaScript.</p></noscript>
+  </div>
+  <script is:inline src="/predictions.js" defer></script>
+  <style is:global>
+    .pg-kicker, .pg-page button, .pg-page select, .pg-page input, .pg-match, .pg-sq, .pg-table, .pg-fine, .pg-msg, .pg-res { font-family: 'Inter', sans-serif; }
+    .pg-kicker { font-weight: 700; letter-spacing: .3em; text-transform: uppercase; font-size: .8rem; color: var(--red); }
+    .pg-intro { font-size: 1.2rem; }
+    .pg-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .pg-who { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 1.4em; padding: 16px 18px; background: var(--ink); color: var(--paper); }
+    .pg-who-label { font-family: 'Anton', sans-serif; text-transform: uppercase; font-size: 1.4rem; line-height: 1; }
+    .pg-who select, .pg-who input { flex: 1 1 200px; min-width: 0; }
+    .pg-page select, .pg-page input[type=text] { font-size: 1rem; font-weight: 600; padding: 11px 10px; border: 2px solid var(--ink); background: #fff; color: var(--ink); border-radius: 0; }
+    .pg-page select:disabled { background: var(--paper-dark); opacity: 1; }
+    .pg-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 4px; scroll-margin-top: 12px; }
+    .pg-tabs button { font-size: .8rem; font-weight: 700; padding: 10px 12px; border: 2px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; }
+    .pg-tabs button:hover:not(:disabled) { background: var(--paper-dark); }
+    .pg-tabs button[aria-current] { background: var(--ink); color: var(--paper); }
+    .pg-tabs button:disabled { border-style: dashed; color: var(--muted); border-color: var(--muted); cursor: default; }
+    .pg-lead { font-size: 1.1rem; }
+    .page .pg-div { display: flex; align-items: center; gap: 12px; color: var(--paper); padding: 8px 12px; font-size: 1.5rem; margin: 1.3em 0 0; }
+    .pg-div img { width: 44px; height: 44px; border: none; margin: 0; }
+    .pg-match { border: none; border-bottom: 1px solid var(--ink); padding: 12px 0; margin: 0; display: grid; grid-template-columns: 1fr 70px 1fr; gap: 6px; min-width: 0; }
+    .pg-pick { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 3px; min-width: 0; padding: 10px; border: 2px solid var(--ink); cursor: pointer; text-align: center; }
+    .pg-pick input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: inherit; }
+    .pg-pick:hover:not(:has(:disabled)) { background: var(--paper-dark); }
+    .pg-pick:has(:focus-visible) { outline: 3px solid var(--red); outline-offset: 2px; }
+    .pg-pick:has(:checked) { background: var(--ink); color: var(--paper); }
+    .pg-pick:has(:disabled) { cursor: default; }
+    .pg-pick.pg-right { border-color: var(--green); box-shadow: inset 0 -6px 0 var(--green); }
+    .pg-name { font-weight: 700; font-size: .92rem; line-height: 1.2; overflow-wrap: anywhere; }
+    .pg-coach { font-size: .75rem; line-height: 1.25; color: var(--muted); }
+    .pg-pick:has(:checked) .pg-coach { color: var(--paper-dark); }
+    .pg-share { font-family: 'Anton', sans-serif; font-size: 1.05rem; }
+    .page .pg-res { grid-column: 1 / -1; font-size: .8rem; font-weight: 600; margin: 2px 0 0; text-align: center; }
+    .pg-sq { display: grid; grid-template-columns: 200px 1fr; align-items: center; gap: 6px 14px; padding: 10px 0; border-bottom: 1px solid var(--ink); }
+    .pg-sq-t { font-weight: 700; font-size: .92rem; }
+    .pg-sq select { width: 100%; min-width: 0; }
+    .pg-submit { position: sticky; bottom: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px; padding: 12px 0; background: var(--paper); border-top: 3px solid var(--ink); }
+    .pg-submit .btn { cursor: pointer; }
+    .pg-submit .btn:hover { color: var(--red); }
+    .pg-progress { font-family: 'Anton', sans-serif; font-size: 1.15rem; }
+    .pg-msg { color: var(--red); font-weight: 700; font-size: .92rem; min-height: 1.4em; }
+    .page .pg-fine { font-size: .8rem; color: var(--muted); }
+    .pg-locked { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; justify-content: space-between; margin-top: 12px; padding: 14px 16px; background: var(--green); color: var(--paper); }
+    .page .pg-locked p { margin: 0; flex: 1 1 260px; font-size: 1.1rem; }
+    .pg-locked .btn { cursor: pointer; }
+    .pg-locked .btn:hover { color: var(--paper); background: var(--ink); }
+    .pg-scroll { overflow-x: auto; margin-top: 14px; }
+    .pg-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+    .pg-table th { background: var(--ink); color: var(--paper); font-size: .75rem; text-align: left; padding: 9px 10px; }
+    .pg-table td { padding: 9px 10px; border-bottom: 1px solid var(--ink); font-variant-numeric: tabular-nums; }
+    .pg-tn { font-weight: 700; } .pg-tp { font-family: 'Anton', sans-serif; font-size: 1.1rem; }
+    .pg-me td { background: var(--paper-dark); }
+    @media (max-width: 560px) { .pg-match { grid-template-columns: 1fr 54px 1fr; gap: 4px; } .pg-pick { padding: 9px 5px; } .pg-name { font-size: .84rem; } .pg-sq { grid-template-columns: 1fr; } }
+  </style>
+</Base>
